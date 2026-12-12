@@ -1,0 +1,536 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java 基础 | KatzenyaSax: Hello!</title>
+  <link rel="canonical" href="https://katzenyasax.github.io/2026/06/12/cmxkjkhia00000oyq29dg48qr/">
+  <link rel="preload" href="/fonts/unifrakturmaguntia.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/noto-serif-sc-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/noto-serif-sc.css">
+  <link rel="stylesheet" href="/paper.css?v=2">
+  <link rel="alternate" type="application/atom+xml" title="Atom" href="/atom.xml">
+  <script src="/reader.js" defer></script>
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="shell compact">
+    <div class="mast">
+      
+        <a class="back" href="/">← 返回头版</a>
+      
+      <a class="wordmark" href="/">KatzenyaSax</a>
+      <div class="utility">
+        <a target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">GitHub ↗</a>
+        <a href="/atom.xml" class="solid">订阅 RSS</a>
+      </div>
+    </div>
+    
+    <nav class="navigation" aria-label="主导航">
+      <div class="sections">
+        <a href="/" >头版</a>
+        
+          <a href="/tags/Agent/" >Agent</a>
+        
+          <a href="/tags/LLM/" >LLM</a>
+        
+          <a href="/tags/%E5%90%8E%E7%AB%AF/" >后端</a>
+        
+          <a href="/tags/Java/" >Java</a>
+        
+          <a href="/tags/%E4%B8%AD%E9%97%B4%E4%BB%B6/" >中间件</a>
+        
+          <a href="/tags/%E7%94%9F%E6%B4%BB/" >生活</a>
+        
+          <a href="/tags/HelloAgent/" >HelloAgent</a>
+        
+      </div>
+      <div class="tools">
+        <a href="/archives/" >归档</a>
+        <a class="find" href="/archives/#search" aria-label="搜索文章">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><span>搜索</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell" id="main">
+<article class="reading ">
+  <div class="text">
+    <header class="headline">
+      <div class="kicker">
+        <a href="/tags/Java/">Java</a>
+      </div>
+      <h1>Java 基础</h1>
+      
+      <div class="byline"><span class="initial" aria-hidden="true">K</span>
+        <a target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">KatzenyaSax</a>
+        <time datetime="2026-06-12">2026 年 6 月 12 日</time>
+      </div>
+    </header>
+    
+      <details class="mobile-toc"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Java-%E7%BC%96%E8%AF%91-%E8%A7%A3%E9%87%8A"><span class="toc-text">Java 编译 &amp; 解释</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%98%E9%87%8F-%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86"><span class="toc-text">变量-基础知识</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%B3%95-%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86"><span class="toc-text">方法-基础知识</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%EF%BC%88OOP%EF%BC%89-VS-%E9%9D%A2%E5%90%91%E8%BF%87%E7%A8%8B%EF%BC%88POP%EF%BC%89"><span class="toc-text">面向对象（OOP） VS 面向过程（POP）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%8F%A3-%E6%8A%BD%E8%B1%A1%E7%B1%BB"><span class="toc-text">接口 &amp; 抽象类</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8B%B7%E8%B4%9D"><span class="toc-text">拷贝</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Hashcode"><span class="toc-text">Hashcode()</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#String-%E5%9F%BA%E7%A1%80"><span class="toc-text">String 基础</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Java%E5%BC%82%E5%B8%B8%E4%BD%93%E7%B3%BB-%E5%9F%BA%E7%A1%80"><span class="toc-text">Java异常体系 基础</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%8D%E5%B0%84-%E5%9F%BA%E7%A1%80"><span class="toc-text">反射 基础</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%A3%E7%90%86"><span class="toc-text">代理</span></a></li></ol></details>
+    
+    <div class="prose "><h2 id="Java-编译-解释"><a href="#Java-编译-解释" class="headerlink" title="Java 编译 &amp; 解释"></a>Java 编译 &amp; 解释</h2><h3 id="编译"><a href="#编译" class="headerlink" title="编译"></a>编译</h3><p>.java &#x3D;&#x3D;编译器&#x3D;&#x3D;&gt; .class</p>
+<h3 id="解释"><a href="#解释" class="headerlink" title="解释"></a>解释</h3><p>.class &#x3D;&#x3D;解释器&#x3D;&#x3D;&gt; 机器语言</p>
+<p>机器语言可以直接由 CPU 执行（计组知识）</p>
+<h3 id="AOT-Ahead-Of-Time-Compilation-提前编译"><a href="#AOT-Ahead-Of-Time-Compilation-提前编译" class="headerlink" title="AOT : Ahead Of Time Compilation 提前编译"></a>AOT : Ahead Of Time Compilation 提前编译</h3><p>在 JDK9 中引入。</p>
+<p>与之对应的是 <code>JIT</code> Just In Time Compilation 即时编译。JIT 会在真正运行项目时，才通过编译器将项目文件转成字节码，然后再由解释器解释成机器码，最后由 CPU 运行。在这个过程中需要 <code>javac</code> 和 <code>JVM</code> 支持，解释器包含于 JVM 中。</p>
+<p>而 AOT 则在项目打包时直接将 .java 文件编译成机器码。然而，这并非表明 AOT 不需要 javac，相反， AOT 的前期工作中仍然需要使用 javac 转字节码，在此之后则完全不需要 JVM </p>
+<p>AOT VS JIT：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>JIT（即时编译）</th>
+<th>AOT（提前编译）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>编译时机</td>
+<td>运行时编译</td>
+<td>运行前编译</td>
+</tr>
+<tr>
+<td>启动速度</td>
+<td>较慢（需要预热）</td>
+<td>快（无需预热）</td>
+</tr>
+<tr>
+<td>峰值性能</td>
+<td>更高（运行时优化）</td>
+<td>较低（缺少运行时信息）</td>
+</tr>
+<tr>
+<td>内存占用</td>
+<td>较高</td>
+<td>较低</td>
+</tr>
+<tr>
+<td>打包体积</td>
+<td>较小</td>
+<td>较大（包含机器码）</td>
+</tr>
+<tr>
+<td>动态特性支持</td>
+<td>完全支持</td>
+<td>受限（反射、动态代理等）</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>长时间运行的服务</td>
+<td>云原生、Serverless、CLI 工具</td>
+</tr>
+</tbody></table>
+<h4 id="AOT-为什么不支持动态特性"><a href="#AOT-为什么不支持动态特性" class="headerlink" title="AOT 为什么不支持动态特性"></a>AOT 为什么不支持动态特性</h4><p>我们知道 Java 的动态特性本质是由 JVM 支持的，JIT 方式在使用 javac 将 .java 编译成 .class 字节码后，还需要 JVM 对字节码进行解释运行，而这个过程中就有运行的 JVM 可以支持动态特性。</p>
+<p>而 AOT 直接将 .java 编译成机器码，运行时完全不需要 JVM 支持，而是直接让 CPU 运行，那么这就丢失了 JVM 的动态支持</p>
+<hr>
+<h2 id="变量-基础知识"><a href="#变量-基础知识" class="headerlink" title="变量-基础知识"></a>变量-基础知识</h2><h3 id="基本类型"><a href="#基本类型" class="headerlink" title="基本类型"></a>基本类型</h3><h4 id="基本类型的本质"><a href="#基本类型的本质" class="headerlink" title="基本类型的本质"></a>基本类型的本质</h4><p>本质即为地址的别名</p>
+<p>比如基本类型 <code>type name = value;</code> 值 value 存在内存中（不能直接确定在栈还是堆），地址是 0x00012；那么基本类型变量 name 本质就是地址 0x00012，在编译阶段，变量 name 这个名字会被完全删除，字节码中存在的则是一串地址 0x00012 取而代之。</p>
+<h4 id="基本类型变量存在哪？"><a href="#基本类型变量存在哪？" class="headerlink" title="基本类型变量存在哪？"></a>基本类型变量存在哪？</h4><p>基本类型变量要分局部变量和全局变量。</p>
+<ul>
+<li><p><code>局部变量</code> 例如方法内部、代码块内定义的基本类型变量，存在于 <code>栈/局部变量表</code> 内；</p>
+</li>
+<li><p><code>全局变量</code> 例如实例化对象的成员变量、static 变量就存在 <code>堆</code> 中。</p>
+</li>
+</ul>
+<h3 id="类与对象"><a href="#类与对象" class="headerlink" title="类与对象"></a>类与对象</h3><h4 id="对象的本质"><a href="#对象的本质" class="headerlink" title="对象的本质"></a>对象的本质</h4><p>对象需要看成三部分：<code>对象名称</code>、<code>对象结构</code>和<code>对象数据</code>。</p>
+<ul>
+<li><p><code>对象名称</code>本质上是一个存储对象数据在内存中位置的 <code>指针</code> 变量，指向对象所在的内存地址，这与基本变量类型变量本质<code>地址别名</code>区分开来。</p>
+</li>
+<li><p><code>对象结构</code>规定了这个对象的类中包含哪些成员。</p>
+</li>
+<li><p><code>对象数据</code>存的是这个对象的成员的值。</p>
+</li>
+</ul>
+<p>不过从严格上讲，Java官方极力避免使用<code>指针</code>这个源自于 C 的术语，而是将其称为<code>引用</code>。</p>
+<blockquote>
+<p>那么为什么官方极力避免使用指针这个名称？原因有三：</p>
+</blockquote>
+<ul>
+<li><p>C&#x2F;Cpp 中的指针指向的是一个固定的地址，这意味着如果不进行人为干预，指针永远指向固定的地址。而在 Java 中，由于存在垃圾回收机制，对象的地址是不固定的，一个地址在 0x111002 的对象，在一轮 GC 后地址就被 JVM 动态修改到了 0x233380，这是开发者不能控制的。所以实际上不能将对象看成指向地址的指针。</p>
+</li>
+<li><p>Java 中不存在指针运算，比如指针自增、指针加减法等，原因仍然是 Java 垃圾回收机制，内存中数据的位置是动态调整的而非不变，所以指针运算几乎不能保证结果与开发者想法一致，所以官方禁止了在 Java 中使用指针运算。</p>
+</li>
+<li><p>Java 中的引用的底层实现方式并没有写死，不同的 JVM 有不同的实现方式；而指针在 C&#x2F;Cpp 中的实现方式是严格固定的。</p>
+</li>
+</ul>
+<h4 id="对象存在哪？"><a href="#对象存在哪？" class="headerlink" title="对象存在哪？"></a>对象存在哪？</h4><p>对象变量首先要分成<code>对象名称</code>、<code>对象结构</code>和<code>对象数据</code>，同时也要分全局和局部。</p>
+<ul>
+<li><p><code>对象结构</code>不管是全局还是局部，从 Java8 开始，统一存在<code>元空间</code>内，而非<code>栈</code>或者<code>堆</code>。</p>
+</li>
+<li><p><code>对象名称</code>的话需要分成全局和局部：当全局时，存在<code>堆</code>；局部时，存在<code>栈</code>。</p>
+</li>
+<li><p><code>对象数据</code>同样需要分成全局和局部：全局时，存在<code>堆</code>；局部时，则需要判断是否发生了<code>对象逃逸</code>。</p>
+</li>
+</ul>
+<blockquote>
+<p>对象逃逸是什么？ </p>
+</blockquote>
+<p>这是 Java7 引入的一种内存优化方式，主要分析一个方法内实例化的局部对象变量，其生命周期是否超出了这个方法？比如，该对象作为方法返回值被 return；或者该对象被赋值给了全局变量，那么这个时候该对象理应存在于 <code>堆</code> 区。如果这个对象生命周期仅限于该方法内，方法结束后就应该释放，那么直接把这个对象存在<code>栈</code>内更方便，也更节省<code>堆</code>的空间。</p>
+<h3 id="基本类型的包装类"><a href="#基本类型的包装类" class="headerlink" title="基本类型的包装类"></a>基本类型的包装类</h3><h4 id="包装类和基本类型"><a href="#包装类和基本类型" class="headerlink" title="包装类和基本类型"></a>包装类和基本类型</h4><p>8种基本类型都有包装类，这是为了方便泛型和数据存储。</p>
+<h4 id="包装类的缓存机制"><a href="#包装类的缓存机制" class="headerlink" title="包装类的缓存机制"></a>包装类的缓存机制</h4><p><code>Byte</code> <code>Short</code> <code>Integer</code> <code>Long</code> 这四种整型类都有缓存机制，支持 [-128, 127] 的缓存。</p>
+<p>缓存机制主要是为了配合<code>自动拆/装箱</code>，即直接使用基本类型变量来构建对象的行为。例如直接用 <code>Integer i = Integer.valueOf(10)</code> 或者 <code>Integer i = 10</code> 创建的对象，如果数值在 [-128, 127] 的区间内，得到的总会是一个已有的缓存的对象，使用<code>==</code>比较地址时，返回一定是<code>true</code>；而使用 <code>Integer i = new Integer(int)</code> 创建区间内对象时，由于使用了 new，所以得到的会是一个刚刚创建的新对象，肯定不会是缓存起来的那个实例对象。</p>
+<p>另外，<code>Integer</code>的缓存上限 127 可以通过 JVM 参数自定义，下限则不可自定义。其他三种整型包装类也不能自定义上下限，这种方式也不被建议，容易造成 OOM。</p>
+<h4 id="自动拆-装箱"><a href="#自动拆-装箱" class="headerlink" title="自动拆&#x2F;装箱"></a>自动拆&#x2F;装箱</h4><p>装箱，本质是调用了<code>Type.valueOf(int)</code>方法；拆箱本质就是调用<code>obj.typeValue()</code>方法，例如</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Integer</span> <span class="variable">I</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Integer</span>(<span class="number">10</span>);</span><br><span class="line"><span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> I.intValue();</span><br><span class="line"><span class="type">int</span> <span class="variable">b</span> <span class="operator">=</span> I;</span><br></pre></td></tr></table></figure>
+
+<p>a 和 b 的创建本质是一样的。</p>
+<h3 id="成员变量和局部变量"><a href="#成员变量和局部变量" class="headerlink" title="成员变量和局部变量"></a>成员变量和局部变量</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>成员变量</th>
+<th>局部变量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>语法</td>
+<td>可用public&#x2F;private&#x2F;static&#x2F;final修饰</td>
+<td>只可用final修饰</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>堆</td>
+<td>栈</td>
+</tr>
+<tr>
+<td>生命周期</td>
+<td>与对象相同</td>
+<td>代码块内生存</td>
+</tr>
+<tr>
+<td>默认值</td>
+<td>定义如果没有显式赋值，自动赋予默认值</td>
+<td>若无显式赋值，不会自动赋值</td>
+</tr>
+</tbody></table>
+<p>一个一个说，成员变量被<code>static</code>修饰时，所有该类的实例共享同一个变量，调用时也使用类名调用；其他的<code>static</code>变量也一定要是全局的，这与局部变量明显冲突。</p>
+<blockquote>
+<p>为什么成员变量要有默认值？</p>
+</blockquote>
+<p>根本原因是因为编译器无法完全得知对象的成员变量什么时候创建、什么时候被使用，因为成员变量有可能在构造方法中赋值、有可能通过<code>setter</code>方法赋值、有可能是在多态中赋值的、有可能是在反射等场景、甚至有可能压根没有用等号赋值而是直接依赖注入了……这就造成了一个结果：成员变量这种长周期、大范围、多场景的变量，编译器根本无法得知其全部调用时机。而局部变量这种短周期小范围的变量，编译器一眼就可以看出何时赋值何时使用。</p>
+<blockquote>
+<p>如果编译器无法阻止<code>成员变量未赋值之前就使用</code>的这种情况的话，会发生什么？</p>
+</blockquote>
+<p>由于成员变量是跟着对象生命周期走的，对象创建之时，成员变量自然也分得了一部分空间。然而，这一部分空间也可能是其他被回收的空间，其空间存储的痕迹此时未被清理，如果这个时候贸然调用成员变量，其数值会完全无法预测，有可能是乱码，甚至有可能造成崩溃。</p>
+<blockquote>
+<p>该怎么做？</p>
+</blockquote>
+<p>为了防止这种不安全的使用，编译器会给未赋值的成员变量自动赋予默认值，一劳永逸。</p>
+<h4 id="static-静态变量"><a href="#static-静态变量" class="headerlink" title="static 静态变量"></a>static 静态变量</h4><p>静态变量是<code>全局</code>的，所以基本上都是存在<code>堆</code>区的，程序运行期间也只会分配一次内存，因此<code>static</code>变量不能在方法内部声明，否则可能有<code>多次声明static变量</code>的风险。</p>
+<p>如果类的成员变量是静态的，这个成员变量同样只会分配一次内存，并且全体类的实例访问该成员变量时，访问的都是同一片空间（不论是通过类名还是对象）。</p>
+<blockquote>
+<p>那么类的静态成员变量存在什么地方？</p>
+</blockquote>
+<p>我们知道，类的实例化在大多数情况下存在<code>堆</code>区，每次<code>new</code>一个新对象，都会分配一块新的内存，其普通的成员变量就存在这片内存中，通过该对象的名称才能够进行访问。</p>
+<p>然而，静态成员变量需要让全体类的对象都能够访问得到，因此如果将其放在对象的空间下面，显然是不方便的，于是符合直觉地，<code>static</code>成员变量被放在一片公共区域：<code>类本身对应的Class对象内部</code>。</p>
+<p>当类被调用时，首先会由<code>类加载器</code>实例化一个<code>java.lang.Class</code>对象（传入的参数就是这个类本身），而既然是对象，就会分配空间，自然就等效于这个类的公共空间，静态成员变量也就存在这个区域内，以便让所有类的实例化调用。</p>
+<p>此外，在绝大多数场景下，这个类的Class类型对象在整个程序运行期间，都是同一个，因为用到的都是 JVM 默认的类加载器，同一个类加载器代表同一个命名空间。如果是不同的类加载器，比如你手动<code>new</code>了一个类加载器，然后加载这个类，那么内存中就会出现两个同一个类的Class对象，但实际上二者在 JVM 内部的命名不是同一个。</p>
+<blockquote>
+<p>静态成员变量的生命周期。</p>
+</blockquote>
+<p>出生：类加载，也即类被创建、被调用静态成员等。</p>
+<p>死亡：类卸载，这需要满足三个条件：</p>
+<ul>
+<li><p>所有类的实例对象全部被 GC；</p>
+</li>
+<li><p>这个类的类加载器被 GC；</p>
+</li>
+<li><p>这个类对应的 java.lang.Class 对象没有任何引用，也无法通过反射访问到这个类。</p>
+</li>
+</ul>
+<p>不过条件太严苛了，类卸载很少实际发生，所以大多数情况下静态成员变量会一直活到程序运行结束。</p>
+<hr>
+<h2 id="方法-基础知识"><a href="#方法-基础知识" class="headerlink" title="方法-基础知识"></a>方法-基础知识</h2><h3 id="方法的存储"><a href="#方法的存储" class="headerlink" title="方法的存储"></a>方法的存储</h3><p>方法与变量完全不同，方法不是用来存储数据的，而是用来执行的，因此不能按照变量的方式存储方法。不然，对于不同的对象来说成员变量的值是不同的，然而成员方法却永远是一样的，难道每new一个新对象，都要把方法重新存一遍吗？这显然不合理。</p>
+<p>前面应该提到过，对象的存储分为<code>对象名称</code>、<code>对象结构</code>和<code>对象数据</code>三个部分，其中<code>对象结构</code>其实也就是<code>类的结构</code>，其中就包含了方法的名称、参数、返回值实现等信息，所以方法是存在<code>元空间</code>的。</p>
+<p>如果这个方法所属的类被类加载器加载，那么连同方法的字节码会整个存在到<code>元空间</code>内。如果没有被加载，那就不用放到元空间，这就是 Java 等<code>懒加载</code>。</p>
+<h3 id="方法的执行"><a href="#方法的执行" class="headerlink" title="方法的执行"></a>方法的执行</h3><p>在<code>元空间</code>内存储的是方法的静态特征，<code>元空间</code>是独立且只读的，真正执行方法自然是需要放到 JVM 自己管理的空间内——也就是<code>栈</code>。 </p>
+<p>如果是一般的解释器，肯定会根据方法的字节码，拿一句指令，就把指令 push 到栈内，然后再送给 CPU 执行，然后拿下一句，继续执行……最后方法的指令拿取完毕后，就是方法的完成之时，这个时候栈内的方法全部 pop。</p>
+<p>然而，如果沿用以上方式，肯定会执行地特别慢，JVM 有着 JIT 的加持，画风早不是这样了。JIT 方式确实会在字节码运行的前期一句一句解释，然而若这段字节码调用的次数太多（比如C1 编译器默认阈值通常是 1500 次，C2 编译器默认是 10000 次），JVM 就会判定其为<code>热点方法</code>，JIT 会在下一次解释的时候，一边解释一边缓存一个<code>直接操控CPU、寄存器和内存</code>的机器码，在这之后调用这个方法就不必再解释运行了，而是直接让 CPU 接管方法的机器码，<code>效率直接起飞</code>。</p>
+<h3 id="静态方法"><a href="#静态方法" class="headerlink" title="静态方法"></a>静态方法</h3><h4 id="静态方法的存储"><a href="#静态方法的存储" class="headerlink" title="静态方法的存储"></a>静态方法的存储</h4><p>静态方法也是存在<code>元空间</code>的，这一点和非静态方法是一致的，因为都是要方便所有对象共享一个方法。</p>
+<p>不过虽说静态方法和非静态方法都存在<code>元空间</code>，但是其存在形式上完全不同的，其调用方式也完全不同。</p>
+<blockquote>
+<p>方法的静态与否在执行上有什么本质区别？</p>
+</blockquote>
+<p>最大的区别就是：<code>this指针</code>。</p>
+<p>非静态方法是由对象本身调用的，而对于这个对象而言，对象的成员方法是完全知晓自身的成员变量数据的，也有要随时调用这些数据的需求，因此：<code>非静态方法自带上下文</code>。其表现为，编译器<code>javac</code>在将方法编译时，会在其传入参数表内擅自添加一个<code>this</code>到第一位，用以给方法提供查询对象上下文的能力。</p>
+<p>而静态方法则简单粗暴，完全不需要任何查询上下文，所以也就不需要<code>this</code>，<code>javac</code>也不需要添加参数。</p>
+<p>所以，调用静态方法时，最好使用类名调用而非对象名，这样对于代码 reader 而言不容易造成混淆。</p>
+<h4 id="静态方法为什么只能调用静态变量"><a href="#静态方法为什么只能调用静态变量" class="headerlink" title="静态方法为什么只能调用静态变量"></a>静态方法为什么只能调用静态变量</h4><p>和上面的静态变量的原因类似，静态方法由于时类被加载时就被存入元空间，在未实例化对象前静态方法就存入内存了，此时的静态方法是可以调用的。不过，显然理论上不可能出现静态方法调用非静态变量的情况，因为对象都不存在，哪来的非静态变量？</p>
+<p>所以，本着有风险就要避免，Java 官方干脆一刀切地禁止了静态方法调用非静态变量这种可能产生异常的做法。</p>
+<blockquote>
+<p>那么，非静态方法怎么调用非静态变量的？</p>
+</blockquote>
+<p>原因在于非静态方法默认持有的<code>this</code>参数，这样出在<code>元空间</code>内的方法字节码，才能知道自己现在是被哪个对象调用，需要读取哪个对象的变量。</p>
+<p>事实上，<code>this</code>指针的缺失就是本质原因，假如手动传入<code>this</code>，那么静态方法也可以调用非静态成员变量，例如</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Obj</span>&#123;</span><br><span class="line">    <span class="keyword">public</span> Type ele;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">print</span><span class="params">(Obj obj, Type newEle)</span>&#123;</span><br><span class="line">        obj.ele = newEle;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<hr>
+<h2 id="面向对象（OOP）-VS-面向过程（POP）"><a href="#面向对象（OOP）-VS-面向过程（POP）" class="headerlink" title="面向对象（OOP） VS 面向过程（POP）"></a>面向对象（OOP） VS 面向过程（POP）</h2><p>性能上，OOP普遍打不过POP，主要有以下几个原因：</p>
+<ul>
+<li><p>Cache命中率：POP 的执行策略，通常将数据置于连续内存中，因此访问数据时更容易将相关性高的数据放入Cache；而 OOP 的数据则存在各个对象中，而对象的地址随机分布在内存中，而且伴随着 GC 的垃圾回收机制，对象的内存地址更容易变动，Cache 命中率只能用灾难形容。</p>
+</li>
+<li><p>内存占用：OOP 内存消耗更高，因为要为对象本身的组织分配内存，GC 的耗时更高，寻址的成本也越高。</p>
+</li>
+<li><p>预测失效：由于 OOP 存在多态，对象调用方法时没有办法保证调用的谁的方法，有可能是自己的，也有可能是子类对象的，即<code>引用类型变量发出的方法调用的到底是哪个类中的方法，必须在程序运行期间才能确定</code>，总之就是无法完美预测，还得到堆区看对象的虚函数表才能确定，又是一次性能浪费；而 POP 在编译阶段就已经把跳转地址写好了，完全不需要即时预测。</p>
+</li>
+</ul>
+<hr>
+<h2 id="接口-抽象类"><a href="#接口-抽象类" class="headerlink" title="接口 &amp; 抽象类"></a>接口 &amp; 抽象类</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>接口</th>
+<th>抽象类</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目的</td>
+<td>表示拥有功能</td>
+<td>表示属于某个类</td>
+</tr>
+<tr>
+<td>继承&amp;实现</td>
+<td>可多继承其他接口</td>
+<td>只能单继承（与非抽象类一致）</td>
+</tr>
+<tr>
+<td>成员变量</td>
+<td>必须是public static final且必须赋初值</td>
+<td>任意（与非抽象类一致）</td>
+</tr>
+<tr>
+<td>方法</td>
+<td>1.可以用default给定默认实现；2.static方法不可重写，且必须直接实现</td>
+<td>1.可以定义抽象方法和非抽象方法；2.抽象方法必须在子类实现</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>Java8 引入了接口的 default 方法。</p>
+</blockquote>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">I</span>&#123;</span><br><span class="line">    <span class="keyword">default</span> <span class="keyword">void</span> <span class="title function_">func</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="comment">//···;</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Impl_1</span> <span class="keyword">implements</span> <span class="title class_">I</span>&#123;</span><br><span class="line">    <span class="meta">@override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">func</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="comment">//···</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Imple_2</span> <span class="keyword">implements</span> <span class="title class_">I</span>&#123;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>default 方法可以不用重写，实际上也很少去重新，因为 default 方法可以不在修改类实现的情况下也<code>拓展</code>类的方法。</p>
+<blockquote>
+<p>Java8 引入了接口的 static 方法。</p>
+</blockquote>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">I</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">func</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="comment">//···</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Impl</span> <span class="keyword">implements</span> <span class="title class_">I</span>&#123;</span><br><span class="line">    <span class="comment">//···</span></span><br><span class="line">&#125;</span><br><span class="line">psvm()&#123;</span><br><span class="line">    <span class="keyword">new</span> <span class="title class_">Impl</span>().func();  <span class="comment">//非法</span></span><br><span class="line">    I.func();   <span class="comment">//合法</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>和类的 static 成员方法一样，可以使用接口名称调用，但是更加激进的是官方只允许使用接口调用，而不允许使用接口实现类的对象调用。</p>
+<blockquote>
+<p>Java9 引入了接口的 private 方法</p>
+</blockquote>
+<p>主要是和类的成员方法一致，只能让接口内部的方法访问，而不能直接被外部访问。</p>
+<hr>
+<h2 id="拷贝"><a href="#拷贝" class="headerlink" title="拷贝"></a>拷贝</h2><h3 id="浅拷贝-深拷贝"><a href="#浅拷贝-深拷贝" class="headerlink" title="浅拷贝 &amp; 深拷贝"></a>浅拷贝 &amp; 深拷贝</h3><p>最大的区别来自于对象中的<code>对象成员</code>的拷贝策略。浅拷贝中针对<code>对象成员</code>的策略，是只新建一个引用，引用的地址仍然指向原有对象的对象成员，相当于拷贝的只有引用本身；而深拷贝则会<code>以对象成员为蓝本，new一个新对象作为对象成员</code>，除了引用本身会拷贝，对象成员也要分配新的空间并拷贝。</p>
+<p><code>Person p = new Person();</code>，假设这是一个对象的<code>数据</code>存储结构（注意区分结构和引用）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">地址：0x66452820</span><br><span class="line">类型：Person</span><br><span class="line">名称：p</span><br><span class="line">成员变量0：  </span><br><span class="line">    类型：String</span><br><span class="line">    引用名称：name</span><br><span class="line">        （该引用在栈区的地址：0x777352862）</span><br><span class="line">        引用的地址：0x3338572</span><br><span class="line">        这个地址上的值：&quot;Steve&quot;</span><br><span class="line">成员变量1：</span><br><span class="line">    类型：int</span><br><span class="line">    名称：age</span><br><span class="line">    数值：18</span><br></pre></td></tr></table></figure>
+
+<h3 id="浅拷贝"><a href="#浅拷贝" class="headerlink" title="浅拷贝"></a>浅拷贝</h3><p>关于浅拷贝，Java官方给出过规范：必须在类中实现<code>Cloneable</code>接口的<code>clone()</code>方法，而实现方法就是使用<code>Object</code>类的浅拷贝方法<code>clone()</code>：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Person</span> <span class="keyword">implements</span> <span class="title class_">Cloneable</span>&#123;</span><br><span class="line">    String name;</span><br><span class="line">    <span class="type">int</span> age;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@override</span></span><br><span class="line">    <span class="keyword">public</span> Person <span class="title function_">clone</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> (Person) <span class="built_in">super</span>.clone();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>调用<code>Person p1 = p0.clone();</code>，浅拷贝一个p1，得到的新对象内部存储：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">地址：0x43211556</span><br><span class="line">类型：Person</span><br><span class="line">名称：p1</span><br><span class="line">成员变量0：  </span><br><span class="line">    类型：String</span><br><span class="line">    引用名称：name</span><br><span class="line">        （该引用在栈区的地址：0x288367347） </span><br><span class="line">        引用的地址：0x3338572</span><br><span class="line">        这个地址上的值：&quot;Steve&quot;</span><br><span class="line">成员变量1：</span><br><span class="line">    类型：int</span><br><span class="line">    名称：age</span><br><span class="line">    数值：18</span><br></pre></td></tr></table></figure>
+
+<p>可以看到，对象内部的对象成员<code>name</code>确实是一个由新的引用链接，因为引用本身的地址变化了；然而引用指向的地址却没有变化，指向的仍然是被拷贝对象的对象成员地址。</p>
+<h3 id="深拷贝"><a href="#深拷贝" class="headerlink" title="深拷贝"></a>深拷贝</h3><p>Java官方没有提供深拷贝的方法，如果需要的话得自行实现。可以试试重写clone方法：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Person</span> <span class="keyword">implements</span> <span class="title class_">Cloneable</span>&#123;</span><br><span class="line">    String name;</span><br><span class="line">    <span class="type">int</span> age;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@override</span></span><br><span class="line">    <span class="keyword">public</span> Person <span class="title function_">clone</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="type">Person</span> <span class="variable">finale</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Person</span>();</span><br><span class="line">        finale.age = <span class="built_in">this</span>.age;</span><br><span class="line">        finale.name = <span class="built_in">this</span>.name;</span><br><span class="line">        <span class="keyword">return</span> finale;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>然而，如果对象成员里面还有对象成员，这么重写就太麻烦了，而且现在也<code>不建议手动重新clone()方法</code>。可以用拷贝构造方法：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Person</span>&#123;</span><br><span class="line">    String name;</span><br><span class="line">    <span class="type">int</span> age;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">Person</span><span class="params">(Person p)</span>&#123;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>不过，还有更简单的方法，调用各家厂商实现的<code>Json转Object对象</code>，就不用担心地址不是最新的了，因为Json完全不包含地址信息，转的时候一定会重新分配。</p>
+<h3 id="基本类型包装类的拷贝问题"><a href="#基本类型包装类的拷贝问题" class="headerlink" title="基本类型包装类的拷贝问题"></a>基本类型包装类的拷贝问题</h3><p>首先一句话，包装类的对象直接用等号赋值，<code>既是浅拷贝也是深拷贝</code>，虽然我们主观上是想浅拷贝，但在客观上也实现了深拷贝，原因在于基本类型的包装类的对象是<code>不变对象</code>，其包装类中的基本类型成员变量是<code>final</code>的。</p>
+<p>我们回想一下，为什么要进行深拷贝？是不是为了防止浅拷贝中两个对象的对象成员指向<code>同一个地址</code>，在赋值、修改时发生连锁干扰？而包装类在赋值、修改时，由于那个地址所在的值是写死的，于是只能另外找个地址存改后的数据（或者找到已经是这个值的地址），然后把这个地址的引用返回去，原先的地址的那个值完全不受干扰，这不就避免了浅拷贝的干扰吗？</p>
+<p>所以曲线救国，四舍五入，回归性原理：浅拷贝就是深拷贝</p>
+<hr>
+<h2 id="Hashcode"><a href="#Hashcode" class="headerlink" title="Hashcode()"></a>Hashcode()</h2><h3 id="equals-方法"><a href="#equals-方法" class="headerlink" title="equals()方法"></a>equals()方法</h3><p>Object 自带了一个 equals() 方法，但是只能用于判断对象的引用是否相同，就比如对象浅拷贝中的对象成员。</p>
+<p>如果需要对比值是否相同，则需要手动重写 equals() 方法。</p>
+<h3 id="hashcode-方法"><a href="#hashcode-方法" class="headerlink" title="hashcode()方法"></a>hashcode()方法</h3><p>是用 Cpp 实现的，怎么实现的可以不管，它的底层是一个数学公式，只要知道两个值一样的对象得到的hascode一样就行了。</p>
+<blockquote>
+<p>hashcode 存在哪</p>
+</blockquote>
+<p>对象的对象头内，需要调用一次 hashcode()，然后才能存储</p>
+<blockquote>
+<p>重写 equals() 必须重写 hashcode()</p>
+</blockquote>
+<hr>
+<h2 id="String-基础"><a href="#String-基础" class="headerlink" title="String 基础"></a>String 基础</h2><h3 id="String-对象的不可变性"><a href="#String-对象的不可变性" class="headerlink" title="String 对象的不可变性"></a>String 对象的不可变性</h3><p>与几个包装类一样，内部的基本类型成员变量是用<code>final</code>修饰的，肯定不可变。</p>
+<h3 id="字符串常量池"><a href="#字符串常量池" class="headerlink" title="字符串常量池"></a>字符串常量池</h3><p>主要是为了优化大量使用 String 时的系统性能，创建一个 String 对象，对象内存的<code>final byte[]</code>会被存入<code>字符串常量池</code>（Java8后在<code>堆区</code>），作为一个完整的 String 类型对象。若再创建一个相同值的字符串，则直接将地址返回引用，这样就防止大量分配冗余空间。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//常量池：无</span></span><br><span class="line"></span><br><span class="line"><span class="type">String</span> <span class="variable">a</span> <span class="operator">=</span> <span class="string">&quot;ab&quot;</span>;</span><br><span class="line"><span class="comment">//常量池：  &quot;ab&quot;    0x00026531190</span></span><br><span class="line"><span class="comment">//a指向的地址：      0x00026531190</span></span><br><span class="line"></span><br><span class="line"><span class="type">String</span> <span class="variable">b</span> <span class="operator">=</span> <span class="string">&quot;ab&quot;</span>;</span><br><span class="line"><span class="comment">//常量池内有“ab”，那就直接返回地址给引用</span></span><br><span class="line"><span class="comment">//b指向的地址：      0x00026531190</span></span><br></pre></td></tr></table></figure>
+<blockquote>
+<p>String的创建和修改为什么只建议用等号而非new ？</p>
+</blockquote>
+<p>因为 String 对象时线程安全的，我们所害怕的情况：两个代码段共享同一个地址，导致线程不安全，这种情况在 String 中时不存在的，因为 String 不管是再赋值还是拼接等，原有对象永远不会受干扰。</p>
+<p>那<code>new</code>呢？这个关键字强制要求 JVM 在堆区分配空间然后<code>新建一个String对象</code>，这实际上是造成浪费的。</p>
+<p>所以，建议使用等号而非new。</p>
+<h3 id="String-的常量折叠"><a href="#String-的常量折叠" class="headerlink" title="String 的常量折叠"></a>String 的常量折叠</h3><p>String 的常量直接拼接时，JVM会直接将这个表达式优化成表达后的常量：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">a</span> <span class="operator">=</span> <span class="string">&quot;string&quot;</span>;</span><br><span class="line"><span class="type">String</span> <span class="variable">b</span> <span class="operator">=</span> <span class="string">&quot;str&quot;</span> + <span class="string">&quot;ing&quot;</span>;</span><br></pre></td></tr></table></figure>
+
+<p>这个式子中，由于b是两个字符串常量间的相加式拼接，JVM 在编译成字节码的时候<code>顺手</code>就把它直接优化成：<code>String b = &quot;string&quot;;</code>了，那么在真正运行的时候，前面a的存在表明常量池中一定已经有了相同值的字符串，所以b和a共享同一个引用。</p>
+<p>不过，如果常量池里面没有，那常量折叠后的字符串就放到常量池里面，等待复用。</p>
+<blockquote>
+<p>那么如果是引用之间的相加拼接呢？</p>
+</blockquote>
+<p>首先要知道，编译器为什么可以对常量进行折叠，对引用就不能折叠？本质原因是：常量是<code>JVM可以一眼看出来</code>，引用不行，所以一般情况下引用就没法折叠。</p>
+<p>然而也有例外，引用使用<code>final</code>修饰，那么JVM就看懂了，然后就可以折叠了。</p>
+<h3 id="String-引用之间的拼接"><a href="#String-引用之间的拼接" class="headerlink" title="String 引用之间的拼接"></a>String 引用之间的拼接</h3><p>字符串引用间、或者常量与引用间使用<code>+</code>拼接。</p>
+<p>Java8及以前的底层是调用了<code>StringBuilder</code>的<code>append()</code>方法。每次使用<code>+</code>都会<code>new</code>一个<code>StringBuilder</code>对象调用<code>append()</code>，连续的+也就是连续地调用append()方法。这种在循环中特别容易造成性能浪费，因为会疯狂地创建对象：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">String a;</span><br><span class="line">s.forEach(str=&gt;&#123;</span><br><span class="line">    a += str;</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
+
+<p>而在Java9之后，由于弃用了 StringBuilder，所以底层并非调用 append 了，取而代之的则是使用一条字节码指令<code>invokedynamic</code>。这条指令是在<code>程序运行期间</code>的，执行者是JVM。而在Java8以前，在<code>编译期间</code>直接替换字节码。</p>
+<p>首先，真正执行拼接前，JVM会检查一下表达式中要拼接的全部字符串的长度，算出拼接后要多少空间；然后去<code>堆区</code>申请等长的空间，再把拼接的字符串直接依次放进去；最后再将字符串组织成一个对象，返回它的引用。</p>
+<blockquote>
+<p>然而，使用字节码指令拼接的字符串，不会遵照之前的字符串创建，即放到常量池，为什么？</p>
+</blockquote>
+<p>这是JVM的内存保护策略，即：任何在<code>执行阶段</code>拼接的字符串，不会放到常量池复用。</p>
+<p>重点是<code>执行阶段</code>。我们回想一下常量折叠，这是发生在<code>编译阶段</code>的，javac编译结束后，字节码内，原先的常量加法拼接的表达式直接就被转换成了拼接后的字符串常量，因此执行阶段拿到的只会是一个字符串常量，JVM不会知道这个常量最开始是一个表达式。</p>
+<p>然而执行阶段，包括字节码指令<code>invokedynamic</code>，也包括上面提到的<code>append()</code>方法，这些拼接后的结果都不会放到常量池，不然在实际生产运营业务中会大量产生字符串拼接，大量访问率低甚至不会二次访问的字符串，如果都放到常量池的话性能直接爆炸。</p>
+<blockquote>
+<p>intern() 方法又做了什么？</p>
+</blockquote>
+<p>上面提到，任何在<code>执行阶段</code>拼接的字符串，不会放到常量池复用，而使用<code>intern()</code>可以<code>显式地</code>让JVM把执行阶段拼接的字符串也加入常量池。例如：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">s</span> <span class="operator">=</span> (a+b+c+d).intern();</span><br></pre></td></tr></table></figure>
+
+<p>那么此时，JVM先是在<code>堆区</code>内私下里把abcd拼好，然后去常量池问有没有这个字符串，有的话就返回常量池里的对象，堆区里那个拼好的字符串删了；没有的话，就把拼好的字符串放到常量池，然后返回这个对象的引用。</p>
+<hr>
+<h2 id="Java异常体系-基础"><a href="#Java异常体系-基础" class="headerlink" title="Java异常体系 基础"></a>Java异常体系 基础</h2><h3 id="体系"><a href="#体系" class="headerlink" title="体系"></a>体系</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">Throwable</span><br><span class="line">    |</span><br><span class="line">    ├———— Exception 可以被JVM自己处理的问题</span><br><span class="line">    |           |</span><br><span class="line">    |           ├—————————— CheckException  必须要处理的问题</span><br><span class="line">    |           |                   |</span><br><span class="line">    |           |                   └—————————— IOExcpetion</span><br><span class="line">    |           |                               ClassNotFoundException</span><br><span class="line">    |           |                               FileNotFoundException</span><br><span class="line">    |           |                               ......</span><br><span class="line">    |           └—————————— UncheckedException  可以不用处理的问题（只是语法上允许，但是不保证业务不出问题）</span><br><span class="line">    |                               |</span><br><span class="line">    |                               └—————————— ClassCastException</span><br><span class="line">    |                                           IndexOutOfBoundsException</span><br><span class="line">    └————— Error    JVM处理不了的问题，多是硬件原因</span><br><span class="line">            |</span><br><span class="line">            └—————— OutOfMemoryError</span><br><span class="line">                    IOError</span><br><span class="line">                    NoClassDefFoundError</span><br></pre></td></tr></table></figure>
+
+
+<hr>
+<h2 id="反射-基础"><a href="#反射-基础" class="headerlink" title="反射 基础"></a>反射 基础</h2><h3 id="什么是反射"><a href="#什么是反射" class="headerlink" title="什么是反射"></a>什么是反射</h3><p>JVM 可以在运行时动态地拿到类的详细信息，这允许在运行时才确认类的信息。</p>
+<h3 id="谁在用反射"><a href="#谁在用反射" class="headerlink" title="谁在用反射"></a>谁在用反射</h3><p>首先，我们人肯定用得很少，或者说基本不用。用这个的多是一些支持自动化的组件，比如 Spring 和 Mybatis 这些框架。</p>
+<h3 id="从内存的角度说反射"><a href="#从内存的角度说反射" class="headerlink" title="从内存的角度说反射"></a>从内存的角度说反射</h3><h4 id="反射的物理层基础"><a href="#反射的物理层基础" class="headerlink" title="反射的物理层基础"></a>反射的物理层基础</h4><p>当 ClassLoader 加载一个类（注意是字节码）时，首先会把类的一些固有信息，例如类名、有哪些成员、成员方法的实现段、静态成员等，都会存到<code>元空间</code>，其格式是用<code>Cpp</code>写的，但是注意，只是存储格式是 Cpp 的，其成员名称、方法代码段原文是以 .class 存储的。</p>
+<p>在将类的固有信息存入<code>元空间</code>之后，紧接着 JVM 会实例化一个<code>java.lang.Class</code>类型的对象存在<code>堆区</code>，这个对象同样用来存储类的固有信息，但和<code>元空间</code>的那个 Cpp 结构体的区别在于：<code>元空间</code>里那个存的是<code>真正的数据</code>；<code>java.lang.Class</code>对象存的是<code>指向元空间那片空间的Cpp指针</code>，所以这个 Class 对象相当于一个<code>代理</code>。</p>
+<p>方法也是一样的，方法的实现段存在<code>元空间</code>，<code>java.lang.reflect.Method</code>对象就存方法在<code>元空间</code>内真实存在的方法实现段的 Cpp 指针。</p>
+<h4 id="元空间内方法实现段的存储"><a href="#元空间内方法实现段的存储" class="headerlink" title="元空间内方法实现段的存储"></a>元空间内方法实现段的存储</h4><p>首先，Java 代码被翻译成字节码被存入元空间，这里的字节码并非一整段字符串，而是按照一句一句存储的<code>数组</code>，就比如下面的 java 代码：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">run</span><span class="params">()</span>&#123;<span class="type">int</span> <span class="variable">a</span> <span class="operator">=</span> <span class="number">1</span>;&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这个方法的实现段<code>int a = 1;</code>被翻译成字节码就是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">iconst_1</span><br><span class="line">istore_1</span><br><span class="line">return</span><br></pre></td></tr></table></figure>
+
+<p>那在<code>元空间</code>内是怎么存这个方法的？（并非实际存储，只是模拟）</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">0x000000    iconst_1    &lt;--- ConstMethod* _constMethod</span><br><span class="line">0x000016    istore_1</span><br><span class="line">0x000032    return</span><br></pre></td></tr></table></figure>
+
+<p>被实例化的 Method 对象内存在的方法指针<code>ConstMethod* _constMethod;</code>就是<code>0x000000</code>，代表这个代码段的字节码一句一句，存放在这个地址。</p>
+<h4 id="反射怎么执行方法？"><a href="#反射怎么执行方法？" class="headerlink" title="反射怎么执行方法？"></a>反射怎么执行方法？</h4><p>当需要用反射的时候，可通过<code>java.lang.reflect.Method</code>对象调用<code>invoke(args)</code>方法，这一步可以是由我们自行编写代码发起的，也可以是各种框架内部写死的调用方法发起的。而这个方法在底层，实则是 JVM 主动调用了一个 由 Cpp 实现的 <code>native方法</code>，由该方法执行。<code>native方法</code>再到<code>元空间</code>内，根据方法的指针，查找到代码段的字节码，然后一句一句解释执行。</p>
+<p>不过，考虑到反射方法执行的极高开销（jvm 调用<code>native方法</code>，运行时动态路由到方法地址），反射方法和普通方法类似，当成为热点方法后，JVM 会用字节码动态地拼凑出一个全新的类，用来直接调用这个方法，然后通过类加载器<code>加载</code>到内存中（当然，这个方法的实现段一样存在<code>元空间</code>）。之后的调用就简单了，JVM 不需要再调用底层 Cpp 代码动态路由方法地址，而是和普通方法一样处理，JVM 通过访问虚函数表，<code>直接定位</code>到方法的实现段，并加载到<code>栈区</code>解释执行。当然，如果实在太热，也会在超过调用次数阈值后，直接缓存为机器码，让 CPU 直接执行。 </p>
+<h4 id="反射性能为什么不好？"><a href="#反射性能为什么不好？" class="headerlink" title="反射性能为什么不好？"></a>反射性能为什么不好？</h4><p>从上面反射的执行就可以看出，反射方法之所以性能不如普通方法，已然有以下两大原因：</p>
+<ul>
+<li><p>JVM 调用底层 Cpp 代码耗费性能；</p>
+</li>
+<li><p>Cpp 代码需要在 JVM 运行时，通过不断地路由才能确定方法的地址。</p>
+</li>
+</ul>
+<p>然而，即便反射方法在经过16次后，也即克服了上面两大问题，反射方法的性能会依然不如普通方法，这里还有三大原因：</p>
+<ul>
+<li><p><code>invoke(Object ...)</code> 方法的参数为可变参数，可变参数的处理相当麻烦，加重性能负担；</p>
+</li>
+<li><p>方法权限问题：反射执行方法在编译时不会检查权限，因为反射是在 JVM 运行时才进行的，也就是说被 invoke 的方法有可能不是 public 的，而 private 方法原则上是不能被其他对象调用的，正因为有这种可能性，执行时底层会不断地问询鉴权是否有权执行这个方法，这又是性能负担。不过，可以使用<code>method.setAccessible(true);</code>，强制让反射方法获取权限，并且跳过鉴权的环节；</p>
+</li>
+<li><p>无法内联：<code>inline</code>是优化执行效率的方法，普通方法内直接把方法代码段粘贴到调用的地方避免跳转地址的开销，然而反射方法做不到精确的预测，内联大概率失败，所以无法吃到这个 buff，性能自然就下来了。</p>
+</li>
+</ul>
+<h3 id="场景"><a href="#场景" class="headerlink" title="场景"></a>场景</h3><ul>
+<li><p>动态代理。</p>
+</li>
+<li><p>注解：需要利用反射读取注解对应的类、方法，才能知道这个注解是什么意思。</p>
+</li>
+<li><p>IoC &amp; DI：基于动态代理和注解。</p>
+</li>
+<li><p>ORM 关系对象映射，通过获取类名拼接关键字和 sql ，从而自动化数据库操作。</p>
+</li>
+</ul>
+<hr>
+<h2 id="代理"><a href="#代理" class="headerlink" title="代理"></a>代理</h2><h3 id="什么是代理"><a href="#什么是代理" class="headerlink" title="什么是代理"></a>什么是代理</h3><p>代理就是让中间人执行一件事，比方说有一个方法</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">CLAZZ</span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">func</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="comment">//...;</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>我们给他找一个代理方法：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Proxy</span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">proxyFunc</span><span class="params">(CLAZZ clazz)</span>&#123;</span><br><span class="line">        clazz.func();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>在代理方法里面，执行了被代理方法，这就是最简单的代理关系。</p>
+<p>而我们在代理中最重要的目的就是：<code>增强</code>方法的功能，比如让<code>func()</code>每次执行都给个日志，但是不能修改方法本身，该怎么做？在代理里面实现：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">proxyFunc</span><span class="params">(CLAZZ clazz)</span>&#123;</span><br><span class="line">    System.out.println(<span class="string">&quot;log: func() working...&quot;</span>);</span><br><span class="line">    clazz.func();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="静态代理"><a href="#静态代理" class="headerlink" title="静态代理"></a>静态代理</h3><p>然而，如果有10000个方法都要经过代理，难道也要手写10000个代理方法吗？显然不可能。上面的方式就是<code>静态代理</code>。</p>
+<p>我们不禁思考：假如我要让不同方法输出同样格式的日志，难道就只能针对每个不同的方法，写各自对应但是极为相似的代理方法吗？</p>
+<h3 id="动态代理"><a href="#动态代理" class="headerlink" title="动态代理"></a>动态代理</h3><p><code>动态代理</code>可以解决这个问题，动态代理可以</p>
+<p>而目前常见的有两种动态代理方法：JDK 和 CGLIB 方式。</p>
+<h3 id="JDK-代理"><a href="#JDK-代理" class="headerlink" title="JDK 代理"></a>JDK 代理</h3><h4 id="使用方法"><a href="#使用方法" class="headerlink" title="使用方法"></a>使用方法</h4><p>JDK 代理方式要求使用<code>接口+实现类</code>，其核心是代理类必须实现<code>InvocationHandler</code>接口。</p>
+<p>我们假设要为不同的方法，打上相同的输出日志格式，假设有如下定义：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//接口</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">Service</span>&#123;</span><br><span class="line">    voiTd <span class="title function_">func</span><span class="params">()</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">//方法实现类</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">ServiceImpl</span> <span class="keyword">implements</span> <span class="title class_">Service</span>&#123;</span><br><span class="line">    <span class="keyword">void</span> <span class="title function_">func</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="comment">//······实现</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>我们使用</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//代理类</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Handler</span> <span class="keyword">implements</span> <span class="title class_">InvocationHandler</span> &#123;</span><br><span class="line">    <span class="comment">// 持有被代理对象</span></span><br><span class="line">    <span class="keyword">private</span> Object target; </span><br><span class="line"></span><br><span class="line">    <span class="comment">//构造</span></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">Proxy</span><span class="params">(Object target)</span> &#123; </span><br><span class="line">        <span class="built_in">this</span>.target = target; </span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     * Method method： 实际被代理的方法的对象</span></span><br><span class="line"><span class="comment">     * Object[] args： 传入的method被代理方法的参数</span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> Object <span class="title function_">invoke</span><span class="params">(Object proxy, Method method, Object[] args)</span><span class="keyword">throws</span> Throwable &#123;</span><br><span class="line">        System.out.println(<span class="string">&quot;【前置增强】记录日志&quot;</span>);</span><br><span class="line">        <span class="type">Object</span> <span class="variable">result</span> <span class="operator">=</span> method.invoke(target, args); <span class="comment">// 反射调用原方法</span></span><br><span class="line">        <span class="keyword">return</span> result;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>主方法内调用：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//被代理对象</span></span><br><span class="line"><span class="type">Service</span> <span class="variable">target</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ServiceImpl</span>();</span><br><span class="line"><span class="comment">//代理类，传入被代理对象</span></span><br><span class="line"><span class="type">InvocationHandler</span> <span class="variable">handler</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Handler</span>(target);</span><br><span class="line"><span class="comment">//构造代理对象</span></span><br><span class="line"><span class="type">Service</span> <span class="variable">proxy</span> <span class="operator">=</span> (Service) Proxy.newProxyInstance(</span><br><span class="line">    target.getClass().getClassLoader()</span><br><span class="line">    , target.getClass().getInterfaces()</span><br><span class="line">    , handler</span><br><span class="line">);</span><br><span class="line"><span class="comment">//调用</span></span><br><span class="line">proxy.func();</span><br></pre></td></tr></table></figure>
+
+<p>这样就可以使用代理类调用增强后的方法了。</p>
+<p>大致流程主要为：</p>
+<ul>
+<li><p>定义接口+实现类。</p>
+</li>
+<li><p>定义代理类 handler 实现 InvocationHandler 接口，重写 invoke 方法，在其中调用被代理方法。</p>
+</li>
+<li><p>通过<code>Proxy.newProxyInstance(Classloader loader, Class&lt;?&gt;[] interfaces, InvocationHandler handler)</code>方法创建代理对象，并调用被代理方法。</p>
+</li>
+</ul>
+<h4 id="proxy-代理对象"><a href="#proxy-代理对象" class="headerlink" title="proxy 代理对象"></a>proxy 代理对象</h4><p>代理对象 proxy 直接来源于<code>Proxy.newProxyInstance</code>，该方法的三个参数分别为：该类的类加载器、被该类实现的所有接口、某个实现了 InvocationHandler 的类的对象。</p>
+<p>当使用 proxy 调用了被代理方法时，会将方法转发给实现了 InvocationHandler 的类的对象，即 handler， handler 随后调用 invoke 方法，实现<code>func()</code>方法的增强。</p>
+<blockquote>
+<p>为啥需要传入类加载器？</p>
+</blockquote>
+<p>JDK 代理的本质是让 JVM 实时创建一个被代理类的<code>接口实现类</code>，创建类后就必须加载到内存中，传入的类加载器就是起这个作用的。</p>
+<p>至于为什么传入的是被代理类的类加载器，是为了安全和惯例。</p>
+<blockquote>
+<p>为啥需要传入实现的接口？</p>
+</blockquote>
+<p>JDK 代理的本质是让 JVM 实时创建一个被代理类的<code>接口实现类</code>（这也是为什么必须要是接口+实现类的形式），这个创建类必须可以<code>完全取代被代理类</code>，所以被代理类实现的接口必须也被创建类实现，否则在语法上也说不通，传入实现的接口也是为了得知被代理类实现类哪些接口。</p>
+<h4 id="invoke"><a href="#invoke" class="headerlink" title="invoke"></a>invoke</h4><p>可以看到 handler 内部，<code>invoke</code>方法传入了三个参数：动态生成的代理类、被调用的方法、方法的参数。 </p>
+<p><code>invoke</code>内部，则使用反射调用被代理方法：<code>Object result = method.invoke(target, args);</code>；其余的则是在方法执行前后用于增强功能，比如我们原本只是想要为方法增加日志输出。</p>
+<h3 id="CGLIB-代理"><a href="#CGLIB-代理" class="headerlink" title="CGLIB 代理"></a>CGLIB 代理</h3><p>JDK 代理方式是由 Java 官方提供的，本质是实时创建被代理接口的增强实现类以实现代理；而<code>CGLIB</code>是由第三方实现的一个依赖包，其本质也并非实现接口，而是实时创建被代理类的子类，而由于 Java 的现在，子类无法调用父类的<code>final</code>和<code>private</code>方法，所以无法对这两种方法进行代理。另外，<code>final</code>类无法进行派生，所以也无法对 final 类中的方法进行代理。</p>
+<h4 id="使用方法-1"><a href="#使用方法-1" class="headerlink" title="使用方法"></a>使用方法</h4><p>假如有一个非 final 类中的非 private 与 final 需要被代理，定义如下：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">CLAZZ</span>&#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">void</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="comment">//···</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>首先需要在 pom 中添加依赖，然后定义一个拦截器，这个拦截器需要实现<code>MethodInterceptor</code>接口：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Interceptor</span> <span class="keyword">implements</span> <span class="title class_">MethodInterceptor</span>&#123;</span><br><span class="line">    </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+
+
+
+<hr>
+<hr>
+</div>
+    <div class="endnote"><a href="/archives/">文章归档</a><a href="#main">回到文首 ↑</a></div>
+    
+      <section class="more"><div class="section-title"><h2>相关阅读</h2></div><div class="index-list">
+
+  <div class="row" data-terms="Java 反射基础 Java 反射基础 2026-06-07 Java">
+    <time datetime="2026-06-07"><span>2026.</span>06.07</time>
+    <a class="title" href="/2026/06/07/20260607/">Java 反射基础</a>
+    <a class="category" href="/tags/Java/">Java</a>
+  </div>
+
+</div>
+</section>
+    
+  </div>
+  
+    <aside class="outline">
+      <div class="section-title"><h2>文章目录</h2><a href="#main" aria-label="回到文首">↑</a></div>
+      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Java-%E7%BC%96%E8%AF%91-%E8%A7%A3%E9%87%8A"><span class="toc-text">Java 编译 &amp; 解释</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%98%E9%87%8F-%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86"><span class="toc-text">变量-基础知识</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%B3%95-%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86"><span class="toc-text">方法-基础知识</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%EF%BC%88OOP%EF%BC%89-VS-%E9%9D%A2%E5%90%91%E8%BF%87%E7%A8%8B%EF%BC%88POP%EF%BC%89"><span class="toc-text">面向对象（OOP） VS 面向过程（POP）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%8F%A3-%E6%8A%BD%E8%B1%A1%E7%B1%BB"><span class="toc-text">接口 &amp; 抽象类</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8B%B7%E8%B4%9D"><span class="toc-text">拷贝</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Hashcode"><span class="toc-text">Hashcode()</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#String-%E5%9F%BA%E7%A1%80"><span class="toc-text">String 基础</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Java%E5%BC%82%E5%B8%B8%E4%BD%93%E7%B3%BB-%E5%9F%BA%E7%A1%80"><span class="toc-text">Java异常体系 基础</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%8D%E5%B0%84-%E5%9F%BA%E7%A1%80"><span class="toc-text">反射 基础</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%A3%E7%90%86"><span class="toc-text">代理</span></a></li></ol></nav>
+    </aside>
+  
+</article>
+</main>
+  <footer class="shell colophon">
+    <a href="/" class="wordmark">KatzenyaSax</a>
+    <div>© 2026　·　由 <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> 驱动　·　<a target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">GitHub</a>　·　<a href="/atom.xml">RSS</a></div>
+  </footer>
+</body>
+</html>
