@@ -3,7 +3,7 @@
 :root{
   --paper:#fff;--wash:#f7f7f5;--ink:#121212;--copy:#5a5a5a;--meta:#727272;--rule:#dfdfdf;--blue:#326891;
   --hair:1px solid var(--rule);--fine:1px solid var(--ink);
-  --serif:Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --serif:"Folio Serif SC",Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
   --sans:"Libre Franklin","PingFang SC","Microsoft YaHei",sans-serif;
   --gutter:clamp(18px,2vw,28px);
   font:16px/1.65 var(--sans);color:var(--ink);background:var(--paper);
