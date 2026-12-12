@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JavaGuide - Harness Engineering | KatzenyaSax: Hello!</title>
+  <title>Harness Engineering | KatzenyaSax: Hello!</title>
   <link rel="canonical" href="https://katzenyasax.github.io/2026/09/10/cmtxvjoq10009p2aka5um5i19/">
   <link rel="preload" href="/fonts/unifrakturmaguntia.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/paper.css">
@@ -41,8 +41,6 @@
         
           <a href="/tags/%E7%94%9F%E6%B4%BB/" >生活</a>
         
-          <a href="/tags/JavaGuide/" >JavaGuide</a>
-        
           <a href="/tags/HelloAgent/" >HelloAgent</a>
         
       </div>
@@ -59,9 +57,9 @@
   <div class="text">
     <header class="headline">
       <div class="kicker">
-        <a href="/tags/Agent/">Agent</a><a href="/tags/LLM/">LLM</a><a href="/tags/JavaGuide/">JavaGuide</a>
+        <a href="/tags/LLM/">LLM</a><a href="/tags/Agent/">Agent</a>
       </div>
-      <h1>JavaGuide - Harness Engineering</h1>
+      <h1>Harness Engineering</h1>
       
       <div class="byline"><span class="initial" aria-hidden="true">K</span>
         <a target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">KatzenyaSax</a>
@@ -71,8 +69,7 @@
     
       <details class="mobile-toc"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Harness"><span class="toc-text">Harness</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Harness-Engineering-Prompt-Engineering-Context-Engineering"><span class="toc-text">Harness Engineering &amp; Prompt Engineering &amp; Context Engineering</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Harness-%E7%9A%84%E7%BB%84%E6%88%90"><span class="toc-text">Harness 的组成</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Harness-%E7%B3%BB%E7%BB%9F%E5%88%86%E5%B1%82"><span class="toc-text">Harness 系统分层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BD%93%E5%89%8D-Harness-%E5%AE%9E%E8%B7%B5%E4%BB%8D%E7%84%B6%E5%AD%98%E5%9C%A8%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">当前 Harness 实践仍然存在的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A1%88%E4%BE%8B%E5%88%86%E6%9E%90%EF%BC%9AOpenAI"><span class="toc-text">案例分析：OpenAI</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A1%88%E4%BE%8B%E5%88%86%E6%9E%90%EF%BC%9AAnthropic"><span class="toc-text">案例分析：Anthropic</span></a></li></ol></details>
     
-    <div class="prose "><h1 id="HarnessEngineering"><a href="#HarnessEngineering" class="headerlink" title="HarnessEngineering"></a>HarnessEngineering</h1><p><a target="_blank" rel="noopener" href="https://javaguide.cn/ai/agent/harness-engineering.html">Harness Engineering：六层检查框架、上下文管理与工程实践</a></p>
-<h2 id="Harness"><a href="#Harness" class="headerlink" title="Harness"></a>Harness</h2><p>一个很有名的公式将 Agent 概括为：<strong>Agent &#x3D; Model + Harness</strong>。</p>
+    <div class="prose "><h1 id="Harness-Engineering"><a href="#Harness-Engineering" class="headerlink" title="Harness Engineering"></a>Harness Engineering</h1><h2 id="Harness"><a href="#Harness" class="headerlink" title="Harness"></a>Harness</h2><p>一个很有名的公式将 Agent 概括为：<strong>Agent &#x3D; Model + Harness</strong>。</p>
 <p>其中 Model、LLM 虽然是 Agent 的决策中枢，却完全没有任何活动能力，堪称“缸中之脑”，它既没有记忆能力，无法选择上下文，也无法使用工具，甚至无法感知到外界，只能处理输入的文本。</p>
 <p>而 Harness 就是为了补足裸露 LLM 的缺陷而被创造出来的产物。LLM 没有记忆？不能用工具？不能感知外界？没关系，由我们人类为 LLM 创造一个沙箱环境，只要能完成工作，它需要什么，我们就给它什么，一切以 LLM 的判断为准，我们只做后勤工作，换言之，我们要做一个全盘支持 LLM 运作的环境。</p>
 <p>然而，我认为 Harness 还应当再次分层，将其分为 <code>Runtime</code> 和 <code>Capacity</code> 。前者为 Agent Loop 的运行时环境，包括工具系统、记忆系统、上下文管理系统、Agent Loop 感知反馈循环等，将之组成为一套<strong>独立的软件系统</strong>，缺少任何一个组件就无法使 Runtime 可靠运行的基础设施；而后者则是用于增强 Agent 的组件，例如 skill、知识库等研究如何让 LLM 更有效更精确完成任务的研究，虽然缺少也不会导致 Agent 停摆，但加上就有可能使 Agent 效果更好。</p>
@@ -201,22 +198,22 @@
     
       <section class="more"><div class="section-title"><h2>相关阅读</h2></div><div class="index-list">
 
-  <div class="row" data-terms="AI Coding 实践 - 以写一个论坛项目入手 不写一行代码，能用 AI 做出一个论坛吗？ 2026-11-07 Agent 后端">
+  <div class="row" data-terms="AI Coding 实践 - 以写一个论坛项目入手 不写一行代码，怎么快速迭代一个全栈？ 2026-11-07 Agent 后端">
     <time datetime="2026-11-07"><span>2026.</span>11.07</time>
     <a class="title" href="/2026/11/07/cmw6h2ogh00018iakc6ch0c05/">AI Coding 实践 - 以写一个论坛项目入手</a>
     <a class="category" href="/tags/%E5%90%8E%E7%AB%AF/">后端</a>
-  </div>
-
-  <div class="row" data-terms="JavaGuide - Agent安全 JavaGuide - Agent安全 2026-11-05 Agent JavaGuide">
-    <time datetime="2026-11-05"><span>2026.</span>11.05</time>
-    <a class="title" href="/2026/11/05/cmw7ridjs0000rlakdblzgcqm/">JavaGuide - Agent安全</a>
-    <a class="category" href="/tags/JavaGuide/">JavaGuide</a>
   </div>
 
   <div class="row" data-terms="ki - 核心设计 ki - 核心设计 2026-10-14 Agent ki">
     <time datetime="2026-10-14"><span>2026.</span>10.14</time>
     <a class="title" href="/2026/10/14/cmw6h2ogn00098iak6waadnrq/">ki - 核心设计</a>
     <a class="category" href="/tags/ki/">ki</a>
+  </div>
+
+  <div class="row" data-terms="Ki - 工具结果留痕机制开发 - 记一次失败的开发 Ki - 工具结果留痕机制开发 - 记一次失败的开发 2026-10-12 Agent">
+    <time datetime="2026-10-12"><span>2026.</span>10.12</time>
+    <a class="title" href="/2026/10/12/cmw6h2ogk00058iak7gvc5kac/">Ki - 工具结果留痕机制开发 - 记一次失败的开发</a>
+    <a class="category" href="/tags/Agent/">Agent</a>
   </div>
 
 </div>

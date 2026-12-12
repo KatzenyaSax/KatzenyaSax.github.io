@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JavaGuide - Agent核心概念 | KatzenyaSax: Hello!</title>
+  <title>Agent核心概念 | KatzenyaSax: Hello!</title>
   <link rel="canonical" href="https://katzenyasax.github.io/2026/08/11/cmtxvjoq00003p2ak56dbbfjq/">
   <link rel="preload" href="/fonts/unifrakturmaguntia.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/paper.css">
@@ -41,8 +41,6 @@
         
           <a href="/tags/%E7%94%9F%E6%B4%BB/" >生活</a>
         
-          <a href="/tags/JavaGuide/" >JavaGuide</a>
-        
           <a href="/tags/HelloAgent/" >HelloAgent</a>
         
       </div>
@@ -59,9 +57,9 @@
   <div class="text">
     <header class="headline">
       <div class="kicker">
-        <a href="/tags/Agent/">Agent</a><a href="/tags/LLM/">LLM</a><a href="/tags/JavaGuide/">JavaGuide</a>
+        <a href="/tags/LLM/">LLM</a><a href="/tags/Agent/">Agent</a>
       </div>
-      <h1>JavaGuide - Agent核心概念</h1>
+      <h1>Agent核心概念</h1>
       
       <div class="byline"><span class="initial" aria-hidden="true">K</span>
         <a target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">KatzenyaSax</a>
@@ -69,10 +67,9 @@
       </div>
     </header>
     
-      <details class="mobile-toc"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%AE%9A%E4%B9%89"><span class="toc-text">Agent 一句话定义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%AF%E7%94%A8%E7%9A%84-Agent-%E5%BF%85%E9%A1%BB%E5%8C%85%E5%90%AB%E5%93%AA%E5%87%A0%E4%B8%AA%E9%83%A8%E5%88%86%EF%BC%9F"><span class="toc-text">一个可用的 Agent 必须包含哪几个部分？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Tool"><span class="toc-text">Tool</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90Context-Engineering%E2%AD%90"><span class="toc-text">⭐Context Engineering⭐</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-Workflow"><span class="toc-text">Agent &amp; Workflow</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90%E5%87%A0%E7%A7%8D-Agent-%E8%8C%83%E5%BC%8F%E2%AD%90"><span class="toc-text">⭐几种 Agent 范式⭐</span></a></li></ol></details>
+      <details class="mobile-toc"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%AE%9A%E4%B9%89"><span class="toc-text">一句话定义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%AF%E7%94%A8%E7%9A%84-Agent-%E5%BF%85%E9%A1%BB%E5%8C%85%E5%90%AB%E5%93%AA%E5%87%A0%E4%B8%AA%E9%83%A8%E5%88%86%EF%BC%9F"><span class="toc-text">一个可用的 Agent 必须包含哪几个部分？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Tool"><span class="toc-text">Tool</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90Context-Engineering%E2%AD%90"><span class="toc-text">⭐Context Engineering⭐</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-Workflow"><span class="toc-text">Agent &amp; Workflow</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90%E5%87%A0%E7%A7%8D-Agent-%E8%8C%83%E5%BC%8F%E2%AD%90"><span class="toc-text">⭐几种 Agent 范式⭐</span></a></li></ol></details>
     
-    <div class="prose "><h1 id="Agent-核心概念"><a href="#Agent-核心概念" class="headerlink" title="Agent 核心概念"></a>Agent 核心概念</h1><p><a target="_blank" rel="noopener" href="https://javaguide.cn/ai/agent/agent-basis.html">Agent 核心概念</a></p>
-<h2 id="Agent-一句话定义"><a href="#Agent-一句话定义" class="headerlink" title="Agent 一句话定义"></a>Agent 一句话定义</h2><p>AI Agent 是基于 LLM 的能力，能够感知环境、决策并执行动作的软件系统。</p>
+    <div class="prose "><h1 id="Agent-核心概念"><a href="#Agent-核心概念" class="headerlink" title="Agent 核心概念"></a>Agent 核心概念</h1><h2 id="一句话定义"><a href="#一句话定义" class="headerlink" title="一句话定义"></a>一句话定义</h2><p>AI Agent 是基于 LLM 的能力，能够感知环境、决策并执行动作的软件系统。</p>
 <h2 id="一个可用的-Agent-必须包含哪几个部分？"><a href="#一个可用的-Agent-必须包含哪几个部分？" class="headerlink" title="一个可用的 Agent 必须包含哪几个部分？"></a>一个可用的 Agent 必须包含哪几个部分？</h2><p>必须有以下三大部分： LLM、Tool、Context。</p>
 <p>其中，LLM 负责工作决策；Tool 由 LLM 决策调用，增强 LLM 功能；Context 构建 LLM 工作上下文。</p>
 <p>前两者自不必说，很多人实际上忽略了 Context 的重要性，这一部分甚至可以排在三者中最重要的地位，在 LLM 高度依赖 AI 厂商提供的 API、Tool 直接化用传统编程成果的当下，Context 的高度依赖设计者自身经验，上下文质量直接决定一个 Agent 的智商，这可能将是未来竞争的主要战场。</p>
@@ -173,22 +170,22 @@
     
       <section class="more"><div class="section-title"><h2>相关阅读</h2></div><div class="index-list">
 
-  <div class="row" data-terms="AI Coding 实践 - 以写一个论坛项目入手 不写一行代码，能用 AI 做出一个论坛吗？ 2026-11-07 Agent 后端">
+  <div class="row" data-terms="AI Coding 实践 - 以写一个论坛项目入手 不写一行代码，怎么快速迭代一个全栈？ 2026-11-07 Agent 后端">
     <time datetime="2026-11-07"><span>2026.</span>11.07</time>
     <a class="title" href="/2026/11/07/cmw6h2ogh00018iakc6ch0c05/">AI Coding 实践 - 以写一个论坛项目入手</a>
     <a class="category" href="/tags/%E5%90%8E%E7%AB%AF/">后端</a>
-  </div>
-
-  <div class="row" data-terms="JavaGuide - Agent安全 JavaGuide - Agent安全 2026-11-05 Agent JavaGuide">
-    <time datetime="2026-11-05"><span>2026.</span>11.05</time>
-    <a class="title" href="/2026/11/05/cmw7ridjs0000rlakdblzgcqm/">JavaGuide - Agent安全</a>
-    <a class="category" href="/tags/JavaGuide/">JavaGuide</a>
   </div>
 
   <div class="row" data-terms="ki - 核心设计 ki - 核心设计 2026-10-14 Agent ki">
     <time datetime="2026-10-14"><span>2026.</span>10.14</time>
     <a class="title" href="/2026/10/14/cmw6h2ogn00098iak6waadnrq/">ki - 核心设计</a>
     <a class="category" href="/tags/ki/">ki</a>
+  </div>
+
+  <div class="row" data-terms="Ki - 工具结果留痕机制开发 - 记一次失败的开发 Ki - 工具结果留痕机制开发 - 记一次失败的开发 2026-10-12 Agent">
+    <time datetime="2026-10-12"><span>2026.</span>10.12</time>
+    <a class="title" href="/2026/10/12/cmw6h2ogk00058iak7gvc5kac/">Ki - 工具结果留痕机制开发 - 记一次失败的开发</a>
+    <a class="category" href="/tags/Agent/">Agent</a>
   </div>
 
 </div>
@@ -198,7 +195,7 @@
   
     <aside class="outline">
       <div class="section-title"><h2>文章目录</h2><a href="#main" aria-label="回到文首">↑</a></div>
-      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%AE%9A%E4%B9%89"><span class="toc-text">Agent 一句话定义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%AF%E7%94%A8%E7%9A%84-Agent-%E5%BF%85%E9%A1%BB%E5%8C%85%E5%90%AB%E5%93%AA%E5%87%A0%E4%B8%AA%E9%83%A8%E5%88%86%EF%BC%9F"><span class="toc-text">一个可用的 Agent 必须包含哪几个部分？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Tool"><span class="toc-text">Tool</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90Context-Engineering%E2%AD%90"><span class="toc-text">⭐Context Engineering⭐</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-Workflow"><span class="toc-text">Agent &amp; Workflow</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90%E5%87%A0%E7%A7%8D-Agent-%E8%8C%83%E5%BC%8F%E2%AD%90"><span class="toc-text">⭐几种 Agent 范式⭐</span></a></li></ol></nav>
+      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%AE%9A%E4%B9%89"><span class="toc-text">一句话定义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%AF%E7%94%A8%E7%9A%84-Agent-%E5%BF%85%E9%A1%BB%E5%8C%85%E5%90%AB%E5%93%AA%E5%87%A0%E4%B8%AA%E9%83%A8%E5%88%86%EF%BC%9F"><span class="toc-text">一个可用的 Agent 必须包含哪几个部分？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Tool"><span class="toc-text">Tool</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90Context-Engineering%E2%AD%90"><span class="toc-text">⭐Context Engineering⭐</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-Workflow"><span class="toc-text">Agent &amp; Workflow</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90%E5%87%A0%E7%A7%8D-Agent-%E8%8C%83%E5%BC%8F%E2%AD%90"><span class="toc-text">⭐几种 Agent 范式⭐</span></a></li></ol></nav>
     </aside>
   
 </article>

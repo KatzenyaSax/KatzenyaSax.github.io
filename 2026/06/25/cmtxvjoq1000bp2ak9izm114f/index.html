@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JavaGuide - LLM 运行机制 | KatzenyaSax: Hello!</title>
+  <title>LLM 运行机制 | KatzenyaSax: Hello!</title>
   <link rel="canonical" href="https://katzenyasax.github.io/2026/06/25/cmtxvjoq1000bp2ak9izm114f/">
   <link rel="preload" href="/fonts/unifrakturmaguntia.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/paper.css">
@@ -41,8 +41,6 @@
         
           <a href="/tags/%E7%94%9F%E6%B4%BB/" >生活</a>
         
-          <a href="/tags/JavaGuide/" >JavaGuide</a>
-        
           <a href="/tags/HelloAgent/" >HelloAgent</a>
         
       </div>
@@ -59,9 +57,9 @@
   <div class="text">
     <header class="headline">
       <div class="kicker">
-        <a href="/tags/Agent/">Agent</a><a href="/tags/LLM/">LLM</a><a href="/tags/JavaGuide/">JavaGuide</a>
+        <a href="/tags/LLM/">LLM</a><a href="/tags/Agent/">Agent</a>
       </div>
-      <h1>JavaGuide - LLM 运行机制</h1>
+      <h1>LLM 运行机制</h1>
       
       <div class="byline"><span class="initial" aria-hidden="true">K</span>
         <a target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">KatzenyaSax</a>
@@ -71,8 +69,7 @@
     
       <details class="mobile-toc"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#Token-%E5%8F%8A%E5%85%B6%E5%BD%B1%E5%93%8D"><span class="toc-text">Token 及其影响</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0"><span class="toc-text">采样参数</span></a></li></ol></details>
     
-    <div class="prose "><p><a target="_blank" rel="noopener" href="https://javaguide.cn/ai/llm-basis/llm-operation-mechanism.html">LLM 运行机制：Token、上下文窗口与采样参数怎么影响输出</a></p>
-<h3 id="Token-及其影响"><a href="#Token-及其影响" class="headerlink" title="Token 及其影响"></a>Token 及其影响</h3><h4 id="基于历史-token-的预测"><a href="#基于历史-token-的预测" class="headerlink" title="基于历史 token 的预测"></a>基于历史 token 的预测</h4><blockquote>
+    <div class="prose "><h3 id="Token-及其影响"><a href="#Token-及其影响" class="headerlink" title="Token 及其影响"></a>Token 及其影响</h3><h4 id="基于历史-token-的预测"><a href="#基于历史-token-的预测" class="headerlink" title="基于历史 token 的预测"></a>基于历史 token 的预测</h4><blockquote>
 <p>自回归生成：根据前面的历史，预测后面的输出。</p>
 </blockquote>
 <p>如何去预测？一般来说需要模型自行识别历史 token 中哪些是相关性高的，哪些是相关性低的，选取高相关性的 token 更容易预测。因此，模型的一个重要参数是选取规则，目前有 Temperature &#x2F; Top-p 等，选取规则本身是会影响模型预测精度的。</p>
@@ -366,22 +363,22 @@
     
       <section class="more"><div class="section-title"><h2>相关阅读</h2></div><div class="index-list">
 
-  <div class="row" data-terms="AI Coding 实践 - 以写一个论坛项目入手 不写一行代码，能用 AI 做出一个论坛吗？ 2026-11-07 Agent 后端">
+  <div class="row" data-terms="AI Coding 实践 - 以写一个论坛项目入手 不写一行代码，怎么快速迭代一个全栈？ 2026-11-07 Agent 后端">
     <time datetime="2026-11-07"><span>2026.</span>11.07</time>
     <a class="title" href="/2026/11/07/cmw6h2ogh00018iakc6ch0c05/">AI Coding 实践 - 以写一个论坛项目入手</a>
     <a class="category" href="/tags/%E5%90%8E%E7%AB%AF/">后端</a>
-  </div>
-
-  <div class="row" data-terms="JavaGuide - Agent安全 JavaGuide - Agent安全 2026-11-05 Agent JavaGuide">
-    <time datetime="2026-11-05"><span>2026.</span>11.05</time>
-    <a class="title" href="/2026/11/05/cmw7ridjs0000rlakdblzgcqm/">JavaGuide - Agent安全</a>
-    <a class="category" href="/tags/JavaGuide/">JavaGuide</a>
   </div>
 
   <div class="row" data-terms="ki - 核心设计 ki - 核心设计 2026-10-14 Agent ki">
     <time datetime="2026-10-14"><span>2026.</span>10.14</time>
     <a class="title" href="/2026/10/14/cmw6h2ogn00098iak6waadnrq/">ki - 核心设计</a>
     <a class="category" href="/tags/ki/">ki</a>
+  </div>
+
+  <div class="row" data-terms="Ki - 工具结果留痕机制开发 - 记一次失败的开发 Ki - 工具结果留痕机制开发 - 记一次失败的开发 2026-10-12 Agent">
+    <time datetime="2026-10-12"><span>2026.</span>10.12</time>
+    <a class="title" href="/2026/10/12/cmw6h2ogk00058iak7gvc5kac/">Ki - 工具结果留痕机制开发 - 记一次失败的开发</a>
+    <a class="category" href="/tags/Agent/">Agent</a>
   </div>
 
 </div>
