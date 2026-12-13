@@ -254,10 +254,12 @@
 <h2 id="✨双-token-机制✨"><a href="#✨双-token-机制✨" class="headerlink" title="✨双 token 机制✨"></a>✨双 token 机制✨</h2><p>p1.2 是整个 p1 的重点，涉及到用户登录状态和 session 的实现，正好，我们复习一下用户登录和分布式 session 的原理，真拿你没办法，坐好喽。</p>
 <p>我们都知道，对于用户而言，登录只需要账号和密码，后端验证好后就放行，但是后端怎么验证一个用户是否已经登录呢？简单，在一个地方保存一个东西例如 <code>usr_id_login = true</code>，表示用户已登录就行，这个就是最简单的 session。</p>
 <p>但问题是，这样一来后端只知道某个用户是否已经登录，无法知道，但用户在登录状态时，进行各种各样的操作，例如评论、购物等操作，后端不知道发送请求者的身份，怎么在后台操作？照理来说很简单啊，请求上加一个 userId 不就行了？这样确实后端知道了，但是这是一个很大的安全隐患，那我是不是只要知道其他用户的 userId 或者其他唯一信息，是不是就可以调接口随便操作别人的账户了？显然不能这么设计。</p>
-<p>所以我们引入 RS256，用户登录后，后端签发一对私钥密钥，后端保存私钥，公钥 access 交给各个服务，每次用户进行操作的时候，请求都带一个 access，只有和后端的密钥签发机构对上了，这次的操作才合法。</p>
-<p>不过，问题又来了：access 也有可能泄漏啊，一旦泄漏，只要在用户登录期间，攻击者可以随意操控账户。解决办法是：定时过期刷新。access 定时过期，后端重新签发一个 access 就行了。不过这种方式真的实现安全了吗？别忘了一切接口调用都要 access，包括续签 access！也就是说，攻击者拿旧的 access 就可以主动续签新的 access！也就是说理论上攻击者可以无限持续泄漏。</p>
-<p>所以，我们引入双 token：access token 和 refresh token：access 用来请求业务，存在时间短；refresh 代替上一种方法的续签，而且只能用于续签，存在时间长。当 access 失效时，后端验证 refresh 而非 access，如果对得上，就重新发布 access 和 refresh，也就是旧的 access、refresh 均失效。</p>
-<h2 id="p1-2-双-token-验证"><a href="#p1-2-双-token-验证" class="headerlink" title="p1.2 双 token 验证"></a>p1.2 双 token 验证</h2><p>再看看 pi 在数据库里是怎么做的，首先我让他创建了一个开发者账号，用来给我测试。</p>
+<p>所以我们引入 RS256，用户登录后，后端签发一对私钥密钥，并且私钥和公钥，每次用户登录时，就<strong>用私钥签发</strong>一个 access，这个 access 可<strong>由公钥验签</strong>。于是，每次用户进行操作的时候，请求只需要带一个 access，后端就使用公钥验签，这样就能确认请求的身份了。</p>
+<p>不过，问题又来了：access 也有可能泄漏啊，一旦泄漏，只要在用户登录期间，攻击者可以随意操控账户。解决办法是：定时过期刷新。access 定时过期，后端重新签发一个 access 就行了。不过这种方式真的实现安全了吗？别忘了<strong>一切接口调用都要 access，包括续签 access</strong>！也就是说，攻击者拿旧的 access 就可以主动续签新的 access！也就是说理论上攻击者可以无限持续泄漏。</p>
+<p>所以，我们引入双 token：access 和 refresh。access 用来请求业务，存在时间短，且由于存在 js 内存因而会随着页码刷新而失效；refresh 则取代了 access 的续签功能，且只能用于续签，存在时间长，存在浏览器的 cookie 内自然也不会随着页面刷新而失效。</p>
+<p>所以，一个正常的用户请求，同时带有 access 和 refresh，两者分别存储、定位不同，极大地预防了 token 泄露的问题。</p>
+<p>当用户正常地刷新页面，或者等待太长没有触发请求导致的自然过期，当用户再次请求发到后端时，携带的那个 access 在后端看来就是无效的了，此时后端就会验证请求内携带的 refresh，如果公钥验签过了，请求自然会通过，同时由 user-service 重新发布 access 和 refresh，响应回前端再让它更新。</p>
+<p>这个时候再看看 pi 在数据库里是怎么做的，首先我让他创建了一个开发者账号，用来给我测试。</p>
 <p>首先是 session，存在 redis 中，每个账号每台设备占用一个 auth:session:jti，如图6：</p>
 <p><img loading="lazy" src="https://katzenyasaxsblog.oss-cn-beijing.aliyuncs.com/AICoding%E5%AE%9E%E8%B7%B5-%E4%BB%A5%E5%86%99%E4%B8%80%E4%B8%AA%E8%AE%BA%E5%9D%9B%E9%A1%B9%E7%9B%AE%E5%85%A5%E6%89%8B-6.png"></p>
 <p>每个键都指向我的用户 id，就不点开看了。jti 其实就是 jwt id，可以打开看下面的 user:[usrid]:jti，见图7:</p>
@@ -298,7 +300,7 @@
 
 <p>我让它 1.删；2.保留。</p>
 <p>从他来看，这个问题就很蠢，我们服务器暴露给公网的只有几个端口，nginx 是后端服务唯一指定入口，所有微服务的端口都不暴露，有人能直接给微服务直发请求，说明人家已经把服务器掌握了，那还防个啥，给你了。</p>
-<h2 id="✨网关验签✨"><a href="#✨网关验签✨" class="headerlink" title="✨网关验签✨"></a>✨网关验签✨</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">公网 → Nginx → gateway (:8080, WebFlux) → [Docker 内网] → 8 个业务微服务 (Servlet)</span><br><span class="line">                  │                │</span><br><span class="line">         拉公钥   ↓                ↓ 查活跃会话</span><br><span class="line">           user-service      Redis (auth:session:&#123;jti&#125;)</span><br><span class="line">         (/internal/jwks)</span><br></pre></td></tr></table></figure>
+<h2 id="✨网关验签逻辑✨"><a href="#✨网关验签逻辑✨" class="headerlink" title="✨网关验签逻辑✨"></a>✨网关验签逻辑✨</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">公网 → Nginx → gateway (:8080, WebFlux) → [Docker 内网] → 8 个业务微服务 (Servlet)</span><br><span class="line">                  │                │</span><br><span class="line">         拉公钥   ↓                ↓ 查活跃会话</span><br><span class="line">           user-service      Redis (auth:session:&#123;jti&#125;)</span><br><span class="line">         (/internal/jwks)</span><br></pre></td></tr></table></figure>
 
 <p>一个请求，必然可以分为不带用户信息、带用户信息，前者比如各种对游客公开的请求，比如查看帖子、查看用户等；后者则必须登录之后才能进行，比如点赞、发帖等，那么这就涉及到一个问题：用户校验。</p>
 <p>因为所有请求都要经过网关路由到微服务，所以我们在网关处验签。</p>
