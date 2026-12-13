@@ -25,7 +25,7 @@ time,.meta,.category,.year,.row,.month,.dateline,.subjects,.years{font-variant-n
 
 /* Nameplate, issue line, sections */
 .mast,.dateline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.mast{padding:21px 0 13px}
+.mast{padding:21px 0 13px;position:relative}
 .wordmark,.initial{font:400 clamp(62px,6.3vw,85px)/1.03 UnifrakturMaguntia,"Old English Text MT",Georgia,serif}
 .wordmark:hover{color:var(--ink);text-decoration:none}
 .motto,.back{justify-self:start}
@@ -34,6 +34,8 @@ time,.meta,.category,.year,.row,.month,.dateline,.subjects,.years{font-variant-n
 .motto span{display:block;font-size:10px;letter-spacing:.055em;margin-top:4px}
 .utility,.back{display:flex;gap:21px;align-items:center;font:600 12px var(--sans)}
 .utility,.dateline>a{justify-self:end}
+.cv-link{padding:9px 14px;border:var(--fine);white-space:nowrap}
+.cv-link:hover,.cv-link[aria-current]{background:var(--ink);color:var(--paper);text-decoration:none}
 .solid{padding:9px 14px;background:var(--ink);color:var(--paper);border:var(--fine)}
 .solid:hover{color:var(--paper)}
 .dateline{border-top:var(--fine);font-size:12px;color:var(--copy);padding:6px 0 5px}
@@ -183,7 +185,7 @@ aside section+section{margin-top:27px}
 @media(max-width:860px){
   .shell{width:92%}
   .motto{padding-inline:10px}
-  .utility a:first-child{display:none}
+  .utility .github{display:none}
   .splash,.columns,.reading{display:block}
   .feature{grid-template-columns:1fr 1.15fr}
   .secondary,.columns>aside{border-left:0;padding:21px 0 0;margin-top:23px;border-top:var(--fine)}
@@ -202,17 +204,20 @@ aside section+section{margin-top:27px}
   .sections a:nth-child(n+8){display:none}
   .sections a[aria-current]{display:flex}
 }
-@media(min-width:621px) and (max-width:729px){
+@media(max-width:729px){
   .mast{display:flex;justify-content:center}
-  .motto,.utility,.back{display:none}
+  .motto,.back,.utility .solid{display:none}
+  .utility{position:absolute;right:-4px}
+  .cv-link{display:grid;place-items:center;min-height:40px;padding:0 4px;border:0;font-size:13px;text-decoration:underline;text-underline-offset:5px}
+  .cv-link:hover,.cv-link[aria-current]{background:none;color:var(--blue);text-decoration:underline}
 }
 @media(max-width:620px){
   :root{--gutter:14px}
   .shell{width:calc(100% - 34px)}
   .mast{padding:19px 0 11px;display:flex;justify-content:center}
   .compact .mast{padding:14px 0 8px}
-  .motto,.back,.utility,.dateline a span,.find span{display:none}
-  .wordmark{font-size:clamp(44px,13vw,62px)}
+  .dateline a span,.find span{display:none}
+  .wordmark{font-size:min(13vw,62px)}
   .compact .wordmark{font-size:38px}
   .dateline{font-size:10.5px;padding:6px 0;display:flex;justify-content:space-between}
   .dateline>span{letter-spacing:0}
@@ -267,6 +272,7 @@ aside section+section{margin-top:27px}
   .sections:has(a:nth-child(n+8)[aria-current]) a:nth-child(4){display:none}
 }
 @media(max-width:360px){
+  .front .wordmark{font-size:12vw}
   .sections a:nth-child(5){display:none}
   .sections:has(a:nth-child(n+5)[aria-current]) a:nth-child(4){display:none}
   .sections:has(a:nth-child(n+8)[aria-current]) a:nth-child(3){display:none}
