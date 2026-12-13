@@ -152,6 +152,10 @@ aside section+section{margin-top:27px}
 .prose>table{display:block;width:100%;overflow:auto;border-collapse:collapse;border-top:2px solid;font:15px/1.7 var(--sans)}
 .prose>table :is(td,th){padding:.55em .7em;border-bottom:var(--hair);min-width:6em;text-align:left}
 .prose>table th{border-bottom:var(--fine)}
+.prose .katex{font-size:1.06em;overflow-wrap:normal;line-break:auto}
+.prose .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:.25em}
+.prose .katex-display>.katex{width:max-content;min-width:100%}
+.prose td .katex{white-space:nowrap}
 .prose pre,.prose code{font: .87em/1.65 Consolas,"SFMono-Regular",monospace}
 .prose code{background:var(--wash);padding:1px 4px}
 .prose .highlight,.prose>pre{overflow:auto;max-width:100%;padding:14px;border-block:var(--hair);background:var(--wash);tab-size:4}
