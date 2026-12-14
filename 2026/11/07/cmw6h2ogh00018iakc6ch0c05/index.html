@@ -76,15 +76,19 @@
       <details class="mobile-toc"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E4%B9%8B%E5%89%8D"><span class="toc-text">项目之前</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-1-%E6%9E%B6%E6%9E%84"><span class="toc-text">DAY 1 架构</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-2-%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="toc-text">DAY 2 服务器初始化</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-3-%E7%94%A8%E6%88%B7%E6%A0%A1%E9%AA%8C%E4%BD%93%E7%B3%BB"><span class="toc-text">DAY 3 用户校验体系</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY4-%E7%BD%91%E5%85%B3%E9%AA%8C%E7%AD%BE"><span class="toc-text">DAY4 网关验签</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY5-%E7%A4%BE%E7%BE%A4-%E5%B8%96"><span class="toc-text">DAY5 社群&amp;帖</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-6-%E4%BA%A4%E4%BA%92-%E8%AF%84%E8%AE%BA-%E7%82%B9%E8%B5%9E-%E6%94%B6%E8%97%8F"><span class="toc-text">DAY 6 交互 评论&amp;点赞&amp;收藏</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-7-%E5%89%8D%E7%AB%AF%E7%B2%BE%E4%BF%AE"><span class="toc-text">DAY 7 前端精修</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-8-%E6%B6%88%E6%81%AF%E4%B8%AD%E5%BF%83"><span class="toc-text">DAY 8 消息中心</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-9-%E7%83%AD%E6%A6%9C"><span class="toc-text">DAY 9 热榜</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-10-%E5%85%B3%E6%B3%A8-%E4%B8%AA%E4%BA%BA%E4%B8%AD%E5%BF%83-%E5%AF%86%E7%A0%81%E4%BF%AE%E6%94%B9"><span class="toc-text">DAY 10 关注 &amp; 个人中心 &amp; 密码修改</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-11-%E6%90%9C%E7%B4%A2"><span class="toc-text">DAY 11 搜索</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-12-%E8%87%AA%E7%A0%94-Agent-Loop"><span class="toc-text">DAY 12 自研 Agent Loop</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-13-%E5%90%91%E9%87%8F%E5%AD%98%E5%82%A8-RAG"><span class="toc-text">DAY 13 向量存储 &amp; RAG</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-14-RAG-%E7%B2%BE%E6%8E%92%E5%BA%8F"><span class="toc-text">DAY 14 RAG 精排序</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#DAY-15-%E6%80%A7%E8%83%BD"><span class="toc-text">DAY 15 性能</span></a></li></ol></details>
     
     <div class="prose "><p>AI Coding 从 vibe coding 到 spec coding，再一步步发展到 Harness Engineering，已经有了众多实证，正确使用 AI 非但不会带来破坏，反而带来了增益，相信每一个使用过 AI 的开发者，都无法回到古法编程了，AI 的开发效率就是高于人类，人类没有必要否认，更没必要对抗，所以问题已经转变为：怎样使用 AI 写出我们想要的代码？每个开发者有自己的工作流，也有自己的理解，不必分个高下，只要能实现需求交付那就是好的。</p>
-<p>我本人在26年3月接触过当时还是最佳实践的 superpowers + gstakc 构成规划、执行、验证的工作流，但是后来将精力投入到其他去了，后面出现的 trace、审计这些完全没有接触过了，所以对 AI Coding 实践算是重新开始学习，我的想法是使用 AI Coding 从立项到真实上线，完成一个类贴吧论坛项目，全程不自己写一行代码，找到适合自己的 AI Coding 实践方法。</p>
-<h1 id="项目之前"><a href="#项目之前" class="headerlink" title="项目之前"></a>项目之前</h1><p>在项目开始之前，我想尽可能地表达一下我目前对 AI Coding 如何写出可靠代码这个问题的理解。</p>
-<h2 id="打铁还需自身硬"><a href="#打铁还需自身硬" class="headerlink" title="打铁还需自身硬"></a>打铁还需自身硬</h2><p>使用 AI 写需求的前提是本人得懂需求，也看得懂代码，不要求看得懂每一行，最起码要看得懂 AI 代码在抽象层面是如何工作的，我在开发的时候也会尽量观察 AI 写完的代码，看看逻辑是不是通顺，是不是符合现有规范，也就是说 AI 的每一步要尽可能地在我的掌握之下，所以我会尽可能缩短 AI 单次编写的范围，防止变动范围太大我看不过来，也方便 git 回滚。</p>
-<h2 id="grill-with-docs"><a href="#grill-with-docs" class="headerlink" title="grill-with-docs"></a>grill-with-docs</h2><p>grill-with-docs 是我必用的一个 skill，它的作用相当于增强 AI 的思维链吧，有的 AI 不擅长将需求转化为技术方案，这个 skill 强制进行，而且考虑得很全面，虽然有时候给你列大几十个点很烦，但很多时候很好用。</p>
-<p>而且，这个 skill 全程作用，在规划完成的执行、评审阶段，也能按照规范，同时主动发现问题、给出解决方案。</p>
-<h2 id="文档维护"><a href="#文档维护" class="headerlink" title="文档维护"></a>文档维护</h2><p>md 文档可以做到很多事情，作为项目长期记忆可以固定很多事实，统一各种术语；作为计划书可以补充思维链和上下文，但是文档太多反而分散注意力，所以长期记忆只留一个；技术文档在实现之后要及时清理，可以删除，也可以移动到工作区外备份（通常没啥用），只要不让 LLM 看到就行。</p>
+<p>我本人在26年3月接触过当时还是最佳实践的 superpowers + gstack 构成规划、执行、验证的工作流（虽然现在已经没用了），但是后来将精力投入到其他去了，后面出现的 trace、审计这些完全没有接触过了，所以对 AI Coding 实践算是重新开始学习，我的想法是使用 AI Coding 从立项到真实上线，完成一个类贴吧论坛项目，全程不自己写一行代码，找到适合自己的 AI Coding 实践方法。</p>
+<h1 id="项目之前"><a href="#项目之前" class="headerlink" title="项目之前"></a>项目之前</h1><p>在项目开始之前，我想表达一下我目前对 AI Coding 如何写出可靠代码这个问题的理解。</p>
+<h2 id="打铁还需自身硬"><a href="#打铁还需自身硬" class="headerlink" title="打铁还需自身硬"></a>打铁还需自身硬</h2><p>使用 AI 写需求的前提是本人得懂相关技术，最好看得懂代码，不要求看得懂每一行，最起码要看得懂 AI 代码在抽象层面是如何工作的。</p>
+<p>我在开发的时候会尽量过一遍 AI 写完的代码，看看逻辑是不是通顺，是不是符合现有规范，虽说写错的概率比地球明天爆炸还小，但意义在于 <strong>AI 的每一步尽可能地在我的掌握之下</strong>，所以我会尽可能缩短 AI 单次编写的粒度，防止变动范围太大我看不过来。</p>
+<p>这也能防范另一个问题，AI Coding 如此便捷的今天，啥都不懂的人也能最快地跑起来一个 demo，然而很多类似的项目的代码库点进去简直辣眼睛，很多在古法编程时代光是提 pr 就会被广进的问题，原因就在于开发者根本不懂，所以只能相信 AI 的判断，不知不觉中埋下很多雷。这样做一个小玩具、小工具尚且可行，但对于大型、要长期维护的项目这么做等于自刎归天。</p>
+<p>AI 的有些决定，须人自行把控，这很考验人的经验。</p>
+<h2 id="理清需求"><a href="#理清需求" class="headerlink" title="理清需求"></a>理清需求</h2><p>有时候谈到需求，就必须同时站在产品和技术的视角，不仅仅要想清楚这个需求的形态，还要考虑需求在技术层面实现的合理性。</p>
+<p>grill-with-docs 是我必用的一个 skill，它的作用相当于增强 AI 的思维链吧，有的 AI 不擅长将需求转化为技术方案，这个 skill 强制进行，而且考虑得很全面，虽然有时候给你列大几十个点很烦，但很多时候很好用。</p>
+<p>此外，这个 skill 一旦加载到上下文，在后续的执行、评审阶段，也能按照规范输出，同时报告问题的同时给出解决方案，非常好用。</p>
+<h2 id="文档维护"><a href="#文档维护" class="headerlink" title="文档维护"></a>文档维护</h2><p>md 文档可以做到很多事情，作为项目长期记忆可以固定很多事实，统一各种术语；作为计划书可以补充思维链和上下文，但是文档太多反而分散注意力，即时现在文档检索一般都采取渐进式披露的方法，但是只要检索到一个无关文档也是带来减益，所以长期记忆我只留一个；spec 在实现之后要及时清理，可以删除，也可以移动到工作区外备份（通常没啥用），总之绝对不让 LLM 看到。</p>
 <p>为什么技术文档要及时清理，这其实是我很早之前就发现的一个问题，一个大型项目是一个 session 完全无法承接的，不同的实现通常由不同 session 进行，而不同 session 拥有的上下文不一样，这就导致：不同 session 不管是上下文还是读写的文档，如果没有做版本控制，极大概率产生前后冲突，污染上下文；就算事实之间没有冲突，LLM 频繁地尝试读取这些文档，也会造成上下文占用、执行效率降低、分散注意力等问题。而有什么需要的，直接让 LLM 读代码就行了，很多人会维护很多这样那样的 spec，却忽略了<strong>代码本身就是最权威的 spec</strong>。</p>
-<h2 id="测试"><a href="#测试" class="headerlink" title="测试"></a>测试</h2><p>事实证明，AI 很喜欢各种 tdd 单元测试，实际上很没有用，我会在项目中明令禁止单元测试，而是使用 e2e。</p>
-<h2 id="审计"><a href="#审计" class="headerlink" title="审计"></a>审计</h2><p>这一块我自认为不擅长，我以前经常使用 &#x2F;review ，但是我后来发现效果并不是很好，很多时候只是简单地看看代码就完了，不做更深的测评。</p>
+<h2 id="测试"><a href="#测试" class="headerlink" title="测试"></a>测试</h2><p>事实证明，AI 很喜欢各种 tdd 单试，实际上很没有用，我会在项目中明令禁止单元测试，而是使用 e2e。</p>
+<h2 id="review"><a href="#review" class="headerlink" title="review"></a>review</h2><p>这一块我自认为不擅长，我以前经常使用各种 review skill，但是我后来发现效果并不是很好，很多时候只是简单地看看代码就完了，不做更深的测评。</p>
 <p>后来我完全摒弃了大部分 skill，重要的地方回归人工，当然，AI 先跑一下 e2e 测试，先最低成本地发现一下问题，一直到 AI 声称完全跑通的时候，我再上场作为一个用户测试。</p>
 <p>当然，我这个最后一环测试的深度肯定没有 AI 那么严密，只能找找明显的错误，更深层次的错误只能依靠最后全链路测试。</p>
 <h2 id="pi"><a href="#pi" class="headerlink" title="pi"></a>pi</h2><p>为什么使用 pi？pi 是当前轻量化 Coding Agent 的巅峰，其设计哲学是尽可能减少 Harness，让 LLM 自由发挥，其内部只内置了 4 个基本工具，也不内置 skill，这样的好处是适配各种模型，坏处则是模型的能力被无限放大，很多时候任务效果好坏，由模型性能直接决定。</p>
@@ -267,11 +271,10 @@
 <p>每个键都指向我的用户 id，就不点开看了。jti 其实就是 jwt id，可以打开看下面的 user:[usrid]:jti，见图7:</p>
 <p><img loading="lazy" src="https://katzenyasaxsblog.oss-cn-beijing.aliyuncs.com/AICoding%E5%AE%9E%E8%B7%B5-%E4%BB%A5%E5%86%99%E4%B8%80%E4%B8%AA%E8%AE%BA%E5%9D%9B%E9%A1%B9%E7%9B%AE%E5%85%A5%E6%89%8B-7.png"></p>
 <p>这里划线的三个，不就是上面 session 吗？所以 auth:session:jti 实际表达了两件事：1.同一个用户不同ip、设备登录的数量；2.该用户目前可用的 jti。</p>
+<p>（针对图7，这其实是一个 bug，user:[id]:jti 使用 Set，导致 Set 内所有 jti 共享刷新时间，旧的 jti 不会消失，后面改成 ZSet 解决了。 所以上面的图7里一大堆 jti 其实是不对的，应该只存在划线的三个 jti 才对，和 auth:session:jti 保持一致。）</p>
 <p>然而 access 是会过期的，当 redis 中 access 过期时，<strong>不会主动通知后端</strong>，而是等用户携带该 access 向后端发送请求时，后端才会发现这个 access 已经过期了，然后进入重新签发 token 流程。如果更极端点，refresh 也过期了呢？后端会先查询 mysql 中的 refresh 表，拿到其中的 jti 字段去 redis 查是不是过期了，如果 redis 里没有就强制重新登录。</p>
 <p>另外不得不提的一点是，refresh 也有泄漏的风险，如果攻击者获得了 refresh token 撑过了两小时，access 肯定会过期，对于用户来说，走正常的签发流程，用旧的 refresh 获得新的 access 和 refresh，但是攻击者的 refresh 仍然是旧版，倘若再次使用，后端会检测到该 refresh 已经过期了，于是得出结论：本次登录有可能不安全，于是将该用户直接下线，攻击者获取的资源全部失效。即便是攻击者先获取 refresh，也会导致用户的 refresh 是旧版，从而同样会造成下线。</p>
 <p>但是，我们为新旧 refresh 设置了 30s 的缓冲期，也就是新 refresh 签发后的 30s 内，旧 refresh 也可以正常使用（更古老的 refresh 不行），这是由于用户正常使用有可能造成两个 refresh，比较两个页面刷新时 access 失效，两个页面刷新请求都要走签发流程，先一个进入后端的获得新 access 和 refresh，后一个则来不及，如果直接认为登录不安全将用户下线，肯定是影响体验的，所以设置 30s 的缓冲期。</p>
-<p>很大一圈，但过。</p>
-<p>对了，中途 pi 还发现了一个 bug，user:[id]:jti 使用 Set，会导致所有 access 共享刷新时间，旧的 access 不会消失，后面改成 ZSet 解决了。 所以上面的图7里一大堆 jti 其实是不对的，应该只有划线的三个 jti 才对。</p>
 <h1 id="DAY4-网关验签"><a href="#DAY4-网关验签" class="headerlink" title="DAY4 网关验签"></a>DAY4 网关验签</h1><p>26&#x2F;11&#x2F;11</p>
 <h2 id="网关验签（踩坑）"><a href="#网关验签（踩坑）" class="headerlink" title="网关验签（踩坑）"></a>网关验签（踩坑）</h2><p>p1.3 要完成的是网关验签，浏览器发送 http 请求，是先发给 nginx ，然后 nginx 再发给后端网关做路由，相当于顺手的事了。网关验证身份后，再把用户身份自行包装一遍路由给各个服务。</p>
 <p>不出意外很快就完成了，然后我问了个问题：</p>
@@ -307,8 +310,7 @@
 <p>一个请求，必然可以分为不带用户信息、带用户信息，前者比如各种对游客公开的请求，比如查看帖子、查看用户等；后者则必须登录之后才能进行，比如点赞、发帖等，那么这就涉及到一个问题：用户校验。</p>
 <p>因为所有请求都要经过网关路由到微服务，所以我们在网关处验签。</p>
 <p>首先用户登录，必须带邮箱密码，后端才能知道你是谁，这条请求自然也要经过网关，在网关处，监测到是“登录”，那就直接放行给 user-service，服务内签发双 token。</p>
-<p>双 token 如何签发？先得有一对 rsa 2048 密钥，私钥和公钥都存在 user-service 的硬盘里，均不对外公开。那这对密钥拿来干什么？私钥用来发签，公钥用来验签。用私钥分别签发 access 和 refresh，access 存到浏览器 js 内存、refresh 存到 cookie，后面要用的时候直接携带 access，后端网关验签后直接就放行了。</p>
-<p>至于 redis 和 mysql 里存的 jti，<strong>真的只是 id，没有验签的功能</strong>。</p>
+<p>双 token 如何签发？先得有一对 rsa 2048 密钥，私钥和公钥都由 user-service 最初创建并存放于服务本地的硬盘内，均不对外公开。私钥用来发签，公钥用来验签。用私钥分别签发 access 和 refresh，access 存到浏览器 js 内存、refresh 存到 cookie，后面要用的时候直接携带 access，后端网关验签后直接就放行了。</p>
 <h1 id="DAY5-社群-帖"><a href="#DAY5-社群-帖" class="headerlink" title="DAY5 社群&amp;帖"></a>DAY5 社群&amp;帖</h1><p>26&#x2F;11&#x2F;12</p>
 <h2 id="P2-对需求"><a href="#P2-对需求" class="headerlink" title="P2 对需求"></a>P2 对需求</h2><p>roadmap 里给 P2 定的任务是完成社群和帖子，包括创建社群、发帖，游客可查看帖子，用户加入、退出帖子等内容，先让 pi 分析：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">先对P2需求，回答我三个问题：1.怎么把这个大需求拆分成小需求；2.每个需求如何推进；3.e2e测试怎么做</span><br></pre></td></tr></table></figure>
