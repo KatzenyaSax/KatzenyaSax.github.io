@@ -178,7 +178,7 @@
 <h3 id="核心组件之二：undo-log"><a href="#核心组件之二：undo-log" class="headerlink" title="核心组件之二：undo_log"></a>核心组件之二：undo_log</h3><p>一行记录，如果被修改，原先的数据不会消失，而是保存到一个 undo_log 中；而当前表内最新版本的行，其 roll_ptr 会指向 undo_log 内上一个版本的地址，也就是前面提到的 “原先的数据”，自然，这个 undo_log 的 roll_ptr 也指向 “更原先” 的数据。</p>
 <p>undo_log 的两大作用，一是供快照读，二是便于回滚。</p>
 <p>当然，undo_log 不会无限地增长，MVCC 机制会动态地清理古老的 undo_log，保证空间。</p>
-<h3 id="核心组件之三：read-view"><a href="#核心组件之三：read-view" class="headerlink" title="核心组件之三：read view"></a>核心组件之三：read view</h3><p>read_view 可以控制一个事务可以看到 undo_log 中哪些历史版本。read_view 而是当 select 时动态生成，<strong>在 RR 时第一次快照读时生成一次，且整个事务期间均不再生成（保证事务内读一致）；而如果是 RC，则每次快照读都生成（保证同一条 select 语句内部一致）。</strong></p>
+<h3 id="核心组件之三：read-view"><a href="#核心组件之三：read-view" class="headerlink" title="核心组件之三：read view"></a>核心组件之三：read view</h3><p>read_view 可以控制一个事务可以看到 undo_log 中哪些历史版本。read_view 而是当 select 时动态生成，<strong>在 RR 时第一次快照读时生成一次，且整个事务期间均不再生成（保证事务内一致）；而如果是 RC，则每次快照读都生成（保证同一条 select 语句内部一致）。</strong></p>
 <p>内部包含以下内容：</p>
 <ul>
 <li><p>m_ids：生成 ReadView 时，当前系统中活跃（未提交）的读写事务 ID 集合。</p>
@@ -201,7 +201,8 @@
 <p>第四种情况呢，读的这个 undo_log 是确实是相对 TRX_ID&#x3D;T 来说过去的，和第 2 种情况一模一样，但符合第 2 种情况的 undo_log，一定是已合法提交的，而该种情况的 undo_log，<strong>你虽然已经刷到数据库里了，但我咋知道我刚创建 read_view 的时候你有没有提交？</strong>怎么办？m_ids 里面记载了创建 read_view 时的未提交事务，看里面有没有 trx_id 就行了：如果不存在，说明 TRX_ID&#x3D;T 创建 read_view 的时候你确实已经提交了，那 ok 啊直接读就是了；但要是当时没提交，那就不可见，继续找下一个 undo_log。</p>
 <p>也就是说，第二种情况和第四种情况，本质上是一个情况，即 undo_log 的这个事务是不是创建 read_view 那一刻前的事务，这个事务是否已提交？人为地分出第二种情况，是为了<strong>能够快速判断</strong>。</p>
 <h3 id="快照读-当前读"><a href="#快照读-当前读" class="headerlink" title="快照读 &amp; 当前读"></a>快照读 &amp; 当前读</h3><p>在 InnoDB 下，一般的 select 默认都是<strong>快照读</strong>，也就是遵循 MVCC，避开争议内容，读稳定数据。这种读法允许多个事务同时进行，防止写数据时阻塞。</p>
-<p>与此对立的就是<strong>当前读</strong>，只有在 select 后做特殊标记时才会触发，这种读法不走 MVCC，而是排他地直接读真实数据</p>
+<p>与此对立的就是<strong>当前读</strong>，只有在 select 后做特殊标记时才会触发，这种读法不走 MVCC，而是排他地直接读真实数据，所以要加<strong>排他锁</strong>。</p>
+<p>那么哪些是当前读？select … for update&#x2F;for share、update、delete、insert、set。可以说除了普通的 select 外其他都是当前读。</p>
 <h3 id="MVCC-在-RR-与-RC"><a href="#MVCC-在-RR-与-RC" class="headerlink" title="MVCC 在 RR 与 RC"></a>MVCC 在 RR 与 RC</h3><p>InnoDB 默认的事务隔离级别是可重复读 RR，RR 自然是支持 MVCC 的，但是 InnoDB 也对读提交 RC 进行了 MVCC 支持，尽管二者在实现上不同。</p>
 <p>在 RC 隔离级别下的 每次select 查询前都生成一个Read View (m_ids 列表)；而在 RR 隔离级别下只在事务开始后第一次select 数据前生成一个Read View（m_ids 列表）</p>
 <p>我们 select 读快照是为了避开争议内容，读非争议内容，在 RR 级别下，同一个事务能保证先后读取数据不变（除非主动修改），所以全程只需要一个 read_view 确保能读到非争议内容就行了。</p>
