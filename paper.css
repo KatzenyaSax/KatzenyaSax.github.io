@@ -145,6 +145,8 @@ aside section+section{margin-top:27px}
 .prose>:is(h1,h2,h3):first-child{margin-top:0;border:0;padding-top:0}
 .prose a{color:var(--blue);text-decoration:underline;text-underline-offset:.17em}
 .prose img{margin:1em auto;border:var(--hair)}
+/* Width and height describe the pixels inside the existing 1px border. */
+.prose img[data-sized]{box-sizing:content-box;max-width:calc(100% - 2px)}
 /* The original links page includes styles embedded in Markdown. */
 .simple #links .card{width:100%;float:none;padding:12px 0;border-radius:0;box-shadow:none;transform:none;transition:none;border-block:var(--hair)}
 .simple #links .ava{border-radius:0}
