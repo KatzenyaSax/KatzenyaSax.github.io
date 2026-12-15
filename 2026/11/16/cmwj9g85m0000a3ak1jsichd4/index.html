@@ -173,24 +173,33 @@
 </li>
 </ul>
 <p>对于 MVCC 来说，有用的是 trx_id 和 roll_ptr。</p>
-<h3 id="核心组件之二：undo-log"><a href="#核心组件之二：undo-log" class="headerlink" title="核心组件之二：undo_log"></a>核心组件之二：undo_log</h3><p>每一行，如果被修改，原先的数据不会消失，而是保存到 undo_log 内，而当前最新版本的行，其 roll_ptr 就指向 undo_log 内上一个版本的地址。</p>
-<p>undo_log 主要有两大作用，一是供快照读，二是容易回滚。</p>
+<h3 id="trx-id-的分配"><a href="#trx-id-的分配" class="headerlink" title="trx_id 的分配"></a>trx_id 的分配</h3><p>有一点要注意，trx_id 只针对于写的事务，一个事务开始时，还不会分配 trx_id（或者说看作0），<strong>事务的第一条写命令执行的一瞬间</strong>，分配一个 trx_id（无论该命令是否执行成功），且直到整个事务提交前，这个 trx_id 都不变。</p>
+<p>另外，在下文中为了与 undo_log 里的同名字段区分，我将以大写，拼为 TRX_ID。</p>
+<h3 id="核心组件之二：undo-log"><a href="#核心组件之二：undo-log" class="headerlink" title="核心组件之二：undo_log"></a>核心组件之二：undo_log</h3><p>一行记录，如果被修改，原先的数据不会消失，而是保存到一个 undo_log 中；而当前表内最新版本的行，其 roll_ptr 会指向 undo_log 内上一个版本的地址，也就是前面提到的 “原先的数据”，自然，这个 undo_log 的 roll_ptr 也指向 “更原先” 的数据。</p>
+<p>undo_log 的两大作用，一是供快照读，二是便于回滚。</p>
 <p>当然，undo_log 不会无限地增长，MVCC 机制会动态地清理古老的 undo_log，保证空间。</p>
-<h3 id="核心组件之三：read-view"><a href="#核心组件之三：read-view" class="headerlink" title="核心组件之三：read view"></a>核心组件之三：read view</h3><p>read_view 可以控制一个事务可以看到 undo_log 中哪些历史版本。</p>
-<p>read_view 并非一个独立的组件，而是当 select 时动态生成一条，其内部包含以下内容：</p>
+<h3 id="核心组件之三：read-view"><a href="#核心组件之三：read-view" class="headerlink" title="核心组件之三：read view"></a>核心组件之三：read view</h3><p>read_view 可以控制一个事务可以看到 undo_log 中哪些历史版本。read_view 而是当 select 时动态生成，<strong>在 RR 时第一次快照读时生成一次，且整个事务期间均不再生成（保证事务内读一致）；而如果是 RC，则每次快照读都生成（保证同一条 select 语句内部一致）。</strong></p>
+<p>内部包含以下内容：</p>
 <ul>
 <li><p>m_ids：生成 ReadView 时，当前系统中活跃（未提交）的读写事务 ID 集合。</p>
 </li>
 <li><p>min_trx_id：m_ids 中最小的事务 ID。</p>
 </li>
-<li><p>max_trx_id：系统中下一个要生成的事务 ID（最大事务 ID + 1）。</p>
+<li><p>max_trx_id：<strong>系统中下一个要生成的事务 ID（最大事务 ID + 1）</strong>，注意和 min_trx_id 区分。</p>
 </li>
-<li><p>creator_trx_id：创建这个 ReadView 的事务自身的事务 ID。</p>
+<li><p>creator_trx_id：创建这个 ReadView 的事务自身的事务 ID。等同于 TRX_ID。</p>
 </li>
 </ul>
 <p>那如何控制事务的可见性？具体规则：</p>
-<figure class="highlight md"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">1.</span> trx<span class="emphasis">_id == creator_</span>trx<span class="emphasis">_id：如果行记录的修改者就是当前事务自己，说明这个版本是自己改的，<span class="strong">**可见**</span>。</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">2. trx_</span>id &lt; min<span class="emphasis">_trx_</span>id：说明该行记录在当前事务创建 ReadView 之前就已经提交了，<span class="strong">**可见**</span>。</span><br><span class="line"></span><br><span class="line"><span class="bullet">3.</span> trx<span class="emphasis">_id &gt;= max_</span>trx<span class="emphasis">_id：说明该行记录是在当前事务创建 ReadView 之后才启动的事务修改的，<span class="strong">**不可见**</span>。</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">4. min_</span>trx<span class="emphasis">_id &lt;= trx_</span>id &lt; max<span class="emphasis">_trx_</span>id：分情况讨论：</span><br><span class="line"></span><br><span class="line"><span class="code">    如果 trx_id 在 m_ids 列表中（说明生成 ReadView 时，这个事务还没提交），**不可见**。</span></span><br><span class="line"><span class="code"></span></span><br><span class="line"><span class="code">    如果 trx_id 不在 m_ids 列表中（说明生成 ReadView 时，这个事务已经提交了），**可见**。</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight md"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">以下 trx<span class="emphasis">_id 指的是 undo_</span>log 链里每行的 trx<span class="emphasis">_id 创建者</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">1. trx_</span>id == creator<span class="emphasis">_trx_</span>id：如果行记录的修改者就是当前事务自己，说明这个版本是自己改的，<span class="strong">**可见**</span>。</span><br><span class="line"></span><br><span class="line"><span class="bullet">2.</span> trx<span class="emphasis">_id &lt; min_</span>trx<span class="emphasis">_id：说明该行记录在当前事务创建 ReadView 之前就已经提交了，<span class="strong">**可见**</span>。</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">3. trx_</span>id &gt;= max<span class="emphasis">_trx_</span>id：说明该行记录是在当前事务创建 ReadView 之后才启动的事务修改的，<span class="strong">**不可见**</span>。</span><br><span class="line"></span><br><span class="line"><span class="bullet">4.</span> min<span class="emphasis">_trx_</span>id &lt;= trx<span class="emphasis">_id &lt; max_</span>trx<span class="emphasis">_id：分情况讨论：</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">    如果 trx_</span>id 在 m<span class="emphasis">_ids 列表中（说明生成 ReadView 时，这个事务还没提交），<span class="strong">**不可见**</span>。</span></span><br><span class="line"><span class="emphasis"></span></span><br><span class="line"><span class="emphasis">    如果 trx_</span>id 不在 m<span class="emphasis">_ids 列表中（说明生成 ReadView 时，这个事务已经提交了），<span class="strong">**可见**</span>。</span></span><br></pre></td></tr></table></figure>
 
+<h3 id="核心逻辑：可见性控制"><a href="#核心逻辑：可见性控制" class="headerlink" title="核心逻辑：可见性控制"></a>核心逻辑：可见性控制</h3><p>一个事务 select 时，动态为这个事务生成一个 read_view，记住其中记录的四个命令，接下来我们开始尝试读记录了。</p>
+<p>首先，这个事务的 TRX_ID 为 0，0 肯定小于此时此刻记录中的快照版本（这里的快照都是已经提交的，合法可读），那么最上面这条记录就是可见的，直接读接下来。</p>
+<p>更值得分析的是一个被分配了 TRX_ID&#x3D;T 的事务，暂且不提写后读的是同一个数据，因为这就是什么的<code>第 1 种情况，trx_id == creator_trx_id</code>。</p>
+<p>假设它读的是其他记录，那么哪个版本的 undo_log 应该被这个事务看到？是不是这个事务被分配 TRX_ID&#x3D;T 前<strong>最新版本的记录</strong>？也就是说，trx_id 小于 TRX_ID&#x3D;T 的 undo_log，这就是这个事务根据先来后到顺序，应该读到的版本，也就是 <code>第 2 种情况，trx_id &lt; min_trx_id</code>。。。不对啊，为什么是 min_trx_id？首先，min_trx_id 来自于 m_ids，m_ids 是<strong>当前所有未提交的事务 id，那不就包含这个 TRX_ID&#x3D;T 的事务吗？</strong>比 min_trx_id 小，自然比 TRX_ID&#x3D;T 小，那这条 undo_log 自然是可见的。</p>
+<p>那第三种情况呢？先再强调一遍，max_trx_id 和 min_trx_id 不一样，它不是 m_ids 里最大的 trx_id，而是下一个即将分配给某个事务的数字，也就是说本质上<strong>表示此时 mysql 的时间</strong>。事务 TRX_ID&#x3D;T 创建好 read_view 后，mysql 的事务 id 分配仍在进行，而从 read_view 创建，到事务 TRX_ID&#x3D;T 开始读 undo_log，这中间存在时间差，完全有可能会有更新的事务提交一个 undo_log，然后好巧不巧 TRX_ID&#x3D;T 从最上面开始，读到了一个 trx_id 比 max_trx_id 还大的 undo_log，“靠，读到了一个未来的版本”，显然这是不合法的。所以这就是 <code>第三种情况，trx_id &gt;= max_trx_id</code>，此时必须不可见。</p>
+<p>第四种情况呢，读的这个 undo_log 是确实是相对 TRX_ID&#x3D;T 来说过去的，和第 2 种情况一模一样，但符合第 2 种情况的 undo_log，一定是已合法提交的，而该种情况的 undo_log，<strong>你虽然已经刷到数据库里了，但我咋知道我刚创建 read_view 的时候你有没有提交？</strong>怎么办？m_ids 里面记载了创建 read_view 时的未提交事务，看里面有没有 trx_id 就行了：如果不存在，说明 TRX_ID&#x3D;T 创建 read_view 的时候你确实已经提交了，那 ok 啊直接读就是了；但要是当时没提交，那就不可见，继续找下一个 undo_log。</p>
+<p>也就是说，第二种情况和第四种情况，本质上是一个情况，即 undo_log 的这个事务是不是创建 read_view 那一刻前的事务，这个事务是否已提交？人为地分出第二种情况，是为了<strong>能够快速判断</strong>。</p>
 <h3 id="快照读-当前读"><a href="#快照读-当前读" class="headerlink" title="快照读 &amp; 当前读"></a>快照读 &amp; 当前读</h3><p>在 InnoDB 下，一般的 select 默认都是<strong>快照读</strong>，也就是遵循 MVCC，避开争议内容，读稳定数据。这种读法允许多个事务同时进行，防止写数据时阻塞。</p>
 <p>与此对立的就是<strong>当前读</strong>，只有在 select 后做特殊标记时才会触发，这种读法不走 MVCC，而是排他地直接读真实数据</p>
 <h3 id="MVCC-在-RR-与-RC"><a href="#MVCC-在-RR-与-RC" class="headerlink" title="MVCC 在 RR 与 RC"></a>MVCC 在 RR 与 RC</h3><p>InnoDB 默认的事务隔离级别是可重复读 RR，RR 自然是支持 MVCC 的，但是 InnoDB 也对读提交 RC 进行了 MVCC 支持，尽管二者在实现上不同。</p>
