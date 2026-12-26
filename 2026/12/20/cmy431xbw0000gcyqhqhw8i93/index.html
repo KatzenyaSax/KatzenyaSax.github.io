@@ -1,0 +1,552 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java 集合 | KatzenyaSax: Hello!</title>
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="canonical" href="https://katzenyasax.github.io/2026/12/20/cmy431xbw0000gcyqhqhw8i93/">
+  <link rel="preload" href="/fonts/masthead-9f3dde4187b64bbc.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/serif-998a79344e8e86ee.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/serif-e1da92fa45b87644.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/serif-9824bc53d444d0b2.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/serif-50585b6ec3c0ed8c.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/serif-11b23f8d9b12dc10.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/serif-538625a737f92146.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/serif-b2b3c50ce1c23d17.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Folio Serif SC";font-weight:200 900;font-display:swap;src:url(/fonts/serif-998a79344e8e86ee.woff2) format("woff2");unicode-range:U+201c,U+201d,U+3001,U+3002,U+4e00,U+4e09,U+4e0a,U+4e0b,U+4e0d,U+4e0e,U+4e24,U+4e2a,U+4e2d,U+4e3a,U+4e3b,U+4e48,U+4e49,U+4e4b,U+4e5f,U+4e86,U+4e8b,U+4e8e,U+4ec0,U+4ece,U+4ee3,U+4ee5,U+4eec,U+4ef6,U+4efb,U+4f1a,U+4f46,U+4f5c,U+4f7f,U+4fdd,U+4fe1,U+505a,U+5165,U+5168,U+5173,U+5176,U+5177,U+5185,U+5199,U+51fa,U+5206,U+5230,U+5236,U+524d,U+529f,U+52a0,U+52a1,U+52a8,U+5316,U+5355,U+53cd,U+53d1,U+53d6,U+53d8,U+53ea,U+53ef,U+5408,U+540c,U+540e,U+548c,U+56de,U+56e0,U+5728,U+5730,U+575b,U+578b,U+57fa,U+591a,U+5927,U+5931,U+5982,U+5b57,U+5b58,U+5b8c,U+5b9a,U+5b9e,U+5bf9,U+5c06,U+5c31,U+5de5,U+5e76,U+5e94,U+5ea6,U+5efa,U+5f00,U+5f0f,U+5f15,U+5f53,U+5f55,U+5f88,U+5f97,U+5fc3,U+600e,U+6027,U+606f,U+610f,U+6210,U+6211,U+6237,U+6240,U+624b,U+6309,U+636e,U+63a5,U+63d0,U+6570,U+6587,U+65b9,U+65f6,U+662f,U+6700,U+6709,U+672c,U+673a,U+6765,U+6784,U+679c,U+6807,U+6837,U+6838,U+6982,U+6a21,U+6b21,U+6b63,U+6b65,U+6bb5,U+6bd4,U+6c42,U+6ca1,U+6cd5,U+6ce8,U+70b9,U+7136,U+73af,U+73b0,U+7406,U+751f,U+7528,U+7531,U+7559,U+7684,U+76ee,U+76f4,U+76f8,U+770b,U+7740,U+77e5,U+793a,U+79cd,U+7a0b,U+7ae0,U+7b49,U+7c7b,U+7cfb,U+7ecf,U+7ed3,U+7ed9,U+7edf,U+7f6e,U+800c,U+80fd,U+81ea,U+843d,U+884c,U+8868,U+8981,U+89e3,U+8ba1,U+8ba9,U+8bb0,U+8bba,U+8bbe,U+8bd5,U+8be5,U+8bfb,U+8c03,U+8d25,U+8df5,U+8f93,U+8fc7,U+8fd8,U+8fd9,U+8fdb,U+90e8,U+90fd,U+91cc,U+91cd,U+91cf,U+957f,U+95ee,U+95f4,U+9605,U+9664,U+9700,U+9762,U+9879,U+9898,U+9ad8,U+ff08,U+ff09,U+ff0c,U+ff1a,U+ff1b,U+ff1f}@font-face{font-family:"Folio Serif SC";font-weight:200 900;font-display:swap;src:url(/fonts/serif-e1da92fa45b87644.woff2) format("woff2");unicode-range:U+4e14,U+4e8c,U+4e9b,U+4eba,U+4ed6,U+4f53,U+4f55,U+4f8b,U+4f9b,U+4f9d,U+5019,U+503c,U+5148,U+518d,U+51b3,U+51b5,U+5219,U+522b,U+529b,U+533a,U+5373,U+539f,U+53e6,U+5404,U+5411,U+5426,U+54ea,U+589e,U+5904,U+590d,U+5916,U+591f,U+597d,U+5b50,U+5b83,U+5bb9,U+5c42,U+5df2,U+5e38,U+5fc5,U+6001,U+601d,U+603b,U+60c5,U+60f3,U+6216,U+628a,U+6301,U+6307,U+6392,U+653e,U+6574,U+65ad,U+65b0,U+65e0,U+660e,U+66f4,U+67e5,U+6839,U+683c,U+6b64,U+6bcf,U+6d41,U+7167,U+7279,U+7387,U+771f,U+786e,U+7b97,U+7ba1,U+7ec4,U+8003,U+8005,U+81f3,U+81f4,U+88ab,U+89c4,U+8ba4,U+8bed,U+8bf4,U+8c61,U+8d28,U+8d85,U+8def,U+8eab,U+901a,U+90a3,U+9519,U+9650,U+975e}@font-face{font-family:"Folio Serif SC";font-weight:200 900;font-display:swap;src:url(/fonts/serif-9824bc53d444d0b2.woff2) format("woff2");unicode-range:U+4e22,U+4e25,U+4ea7,U+4f4d,U+4f4e,U+4f4f,U+4f59,U+500d,U+502a,U+503e,U+5047,U+50a8,U+5143,U+516c,U+51b2,U+521a,U+521d,U+5224,U+523b,U+5269,U+5374,U+53bb,U+53c2,U+53c8,U+53e5,U+5403,U+5417,U+5473,U+547d,U+54c8,U+552f,U+554a,U+56db,U+592a,U+59cb,U+5bf8,U+5bfc,U+5c0f,U+5c3a,U+5c3d,U+5c3e,U+5e0c,U+5e42,U+5e8f,U+5f03,U+5f62,U+5f8b,U+6162,U+6269,U+6270,U+629b,U+62e9,U+62f7,U+62ff,U+6362,U+6389,U+63a8,U+63d2,U+64cd,U+65e7,U+6613,U+672a,U+6761,U+6811,U+6876,U+6b7b,U+6ee1,U+6f14,U+72b6,U+76d6,U+7701,U+78b0,U+7a76,U+7d20,U+7e41,U+7ea2,U+7ebf,U+7ec8,U+7edd,U+8272,U+8282,U+8651,U+867d,U+8986,U+89e6,U+8bc1,U+8bdd,U+8bef,U+8bf8,U+8c31,U+8d1f,U+8db3,U+8ddf,U+8f6c,U+8f7d,U+8f83,U+8f91,U+8fbe,U+8ff0,U+9000,U+9020,U+903b,U+94fe,U+9608,U+9636,U+9645,U+96c6,U+9760,U+987b,U+9891,U+9ed1}@font-face{font-family:"Folio Serif SC";font-weight:200 900;font-display:swap;src:url(/fonts/serif-50585b6ec3c0ed8c.woff2) format("woff2");unicode-range:U+53ca,U+5934,U+5b89,U+5c04,U+5e26,U+5e93,U+5faa,U+624d,U+6c14,U+7840,U+7a7a,U+7a81,U+7aef,U+7b2c,U+7f13,U+8fd0,U+9009,U+901f,U+914d,U+ff01}@font-face{font-family:"Folio Serif SC";font-weight:200 900;font-display:swap;src:url(/fonts/serif-11b23f8d9b12dc10.woff2) format("woff2");unicode-range:U+68f5}@font-face{font-family:"Folio Serif SC";font-weight:200 900;font-display:swap;src:url(/fonts/serif-538625a737f92146.woff2) format("woff2");unicode-range:U+77e3}@font-face{font-family:"Folio Serif SC";font-weight:200 900;font-display:swap;src:url(/fonts/serif-b2b3c50ce1c23d17.woff2) format("woff2");unicode-range:U+8d1d}@font-face{font-family:"Folio Masthead";src:url(/fonts/masthead-9f3dde4187b64bbc.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(/fonts/libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --paper:#fff;--wash:#f7f7f5;--ink:#121212;--copy:#5a5a5a;--meta:#727272;--rule:#dfdfdf;--blue:#326891;
+  --hair:1px solid var(--rule);--fine:1px solid var(--ink);
+  --serif:"Folio Serif SC",Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC",STSong,SimSun,serif;
+  --sans:"Libre Franklin","PingFang SC","Microsoft YaHei",sans-serif;
+  --gutter:clamp(18px,2vw,28px);
+  font:16px/1.65 var(--sans);color:var(--ink);background:var(--paper);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,figure,ol,ul{margin:0}
+h1,h2,h3,h4{font:700 1em/1.32 var(--serif);text-wrap:balance;overflow-wrap:anywhere}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+a:hover,button:hover{color:var(--blue);text-decoration:underline;text-underline-offset:.23em}
+button{font:inherit;border:0;padding:0;background:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+time,.meta,.category,.year,.row,.month,.dateline,.subjects,.years{font-variant-numeric:tabular-nums}
+.shell{width:min(92%,1220px);margin-inline:auto}
+.skip{position:absolute;left:-10000px}
+.skip:focus{left:8px;top:8px;padding:6px 10px;background:white;z-index:5}
+.link,.pager a,.endnote a{font:500 13px var(--sans);color:var(--blue)}
+
+/* Nameplate, issue line, sections */
+.mast,.dateline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.mast{padding:21px 0 13px;position:relative}
+.wordmark,.initial{font:400 clamp(62px,6.3vw,85px)/1.03 "Folio Masthead","Old English Text MT",Georgia,serif}
+.wordmark:hover{color:var(--ink);text-decoration:none}
+.motto,.back{justify-self:start}
+.motto{padding:7px 17px 6px;text-align:center;border:var(--fine)}
+.motto em{display:block;font:italic 700 19px/1.1 Georgia,serif}
+.motto span{display:block;font-size:10px;letter-spacing:.055em;margin-top:4px}
+.utility,.back{display:flex;gap:21px;align-items:center;font:600 12px var(--sans)}
+.utility,.dateline>a{justify-self:end}
+.cv-link{padding:9px 14px;border:var(--fine);white-space:nowrap}
+.cv-link:hover,.cv-link[aria-current]{background:var(--ink);color:var(--paper);text-decoration:none}
+.solid{padding:9px 14px;background:var(--ink);color:var(--paper);border:var(--fine)}
+.solid:hover{color:var(--paper)}
+.dateline{border-top:var(--fine);font-size:12px;color:var(--copy);padding:6px 0 5px}
+.dateline>span{letter-spacing:.16em}
+.dateline time{color:var(--ink);font-weight:500}
+.navigation,.sections,.tools,.navigation a{display:flex;align-items:center}
+.navigation{position:relative;border-top:3px solid;border-bottom:var(--fine);gap:25px;justify-content:space-between;padding-top:4px}
+.navigation:before{position:absolute;top:3px;left:0;right:0;content:"";border-top:var(--fine)}
+.sections,.tools{gap:clamp(18px,2.8vw,44px);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.sections::-webkit-scrollbar{display:none}
+.tools{flex:none;gap:25px}
+.navigation a{min-height:43px;font-size:13px;gap:7px;padding:3px 1px 1px;border-bottom:2px solid transparent}
+.navigation a:focus-visible{outline-offset:-2px}
+.navigation a[aria-current]{border-color:currentColor;font-weight:700}
+.compact .mast{padding:15px 0 9px}
+.compact .wordmark{font-size:46px}
+.compact .navigation{border-top:var(--fine);padding-top:0}
+.compact .navigation:before{display:none}
+.colophon{text-align:center;border-top:var(--fine);padding:24px 0 31px;margin-top:34px}
+.colophon .wordmark{font-size:31px}
+.colophon div{font:11px/1.6 var(--sans);margin-top:3px;color:var(--meta)}
+
+/* Front page */
+.splash,.columns{display:grid;grid-template-columns:minmax(0,2.38fr) minmax(0,1fr);gap:var(--gutter)}
+.splash{padding:27px 0}
+.feature{display:grid;grid-template-columns:minmax(0, .84fr) minmax(0,1.16fr);align-items:center;gap:var(--gutter)}
+.feature.text-only{display:block;align-self:center}
+.kicker,.meta,figcaption,.section-title,.pager,.endnote,.topic-links a,.years>a,.byline{display:flex;align-items:center;justify-content:space-between}
+.kicker{justify-content:start;font:700 12px/1.5 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+.kicker span:before,.kicker a+a:before{content:"";margin:0 10px;display:inline-block;vertical-align:-.05em;height:.9em;border-left:1px solid var(--meta)}
+.kicker time{margin-left:auto;color:var(--meta);letter-spacing:0;font-size:11px;font-weight:400}
+.lead h1{font-size:clamp(34px,3.4vw,46px);line-height:1.21;margin:14px 0 15px;letter-spacing:-.025em;line-break:strict}
+.splash p,.headline p{font:400 17px/1.75 var(--serif);text-align:justify;color:var(--copy)}
+.meta{color:var(--meta);margin-top:20px;font-size:12px}
+.feature figure img{width:100%}
+figcaption{color:var(--copy);font:400 12px/1.5 var(--sans);margin-top:10px}
+figcaption small{font-size:11px;color:var(--meta)}
+.secondary,.columns>aside{border-left:var(--hair);padding-left:var(--gutter)}
+.secondary{display:grid;gap:20px;align-content:center}
+.secondary article+article{border-top:var(--hair);padding-top:20px}
+.secondary h2{font-size:clamp(23px,2.1vw,29px);margin:8px 0;line-height:1.28;letter-spacing:-.02em;text-wrap:balance}
+.secondary p{font-size:15.5px;line-height:1.7}
+.below{border-top:3px solid;padding-top:21px;position:relative}
+.below:before{position:absolute;top:3px;left:0;right:0;border-top:var(--fine);content:""}
+.inside{padding-top:35px}
+.section-title{padding-bottom:12px;border-bottom:var(--fine)}
+.section-title h2{font-size:22px;letter-spacing:.035em}
+.row{display:grid;align-items:baseline;grid-template-columns:auto 1fr auto;gap:22px;padding:14px 0;border-bottom:var(--hair)}
+.row time,.category,.year{font:400 12px var(--sans);color:var(--meta)}
+.row .title{font:600 18px/1.45 var(--serif);overflow-wrap:anywhere;text-wrap:balance}
+.pager,.endnote{font-size:12px;color:var(--meta);margin-top:18px;gap:16px}
+.pager span{margin-inline:auto}
+.plot{display:flex;position:relative;isolation:isolate;height:116px;margin:16px 0 36px;border-bottom:var(--fine)}
+.plot:before,.plot:after{content:'';position:absolute;width:100%;top:22%;border-top:var(--hair);z-index:-1}
+.plot:after{top:61%}
+.month{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:end;font-size:11px;font-weight:500}
+.month strong{margin-bottom:1px;font-size:12px;line-height:20px;background:white;padding:0 3px}
+.month i{display:block;width:48%;height:var(--height);background:currentColor}
+.month span{position:absolute;top:calc(100% + 5px)}
+a.month:last-child,a.month:hover{color:var(--blue)}
+a.month:hover{text-decoration:none}
+a.month:hover span{text-decoration:underline}
+.history figcaption{border-top:var(--hair);padding-top:9px}
+aside section+section{margin-top:27px}
+.subjects .section-title,.years .section-title{border-top:2px solid;padding:10px 0}
+.subjects h2,.years h2{font-size:18px}
+.topic-links{display:grid;grid-template-columns:1fr 1fr;column-gap:23px}
+.topic-links a,.years>a{border-bottom:var(--hair);padding:9px 0;font-size:13px}
+.topic-links span,.years>a span{color:var(--meta);font-size:12px}
+.topic-links [aria-current]{font-weight:700;color:var(--blue)}
+.archive h1,.simple>h1{font-size:36px}
+.archive .subjects .section-title{border-top:0;padding-top:6px;padding-bottom:16px}
+.filter{display:flex;align-items:center;gap:16px;margin:18px 0 6px;font-size:13px;color:var(--copy)}
+.filter input{min-width:0;flex:1;font:15px var(--sans);color:var(--ink);border:var(--hair);background:var(--wash);padding:11px;scroll-margin-top:120px;border-radius:0}
+#empty{padding:32px 0;font:16px var(--serif)}
+
+/* Article */
+.reading{display:grid;grid-template-columns:minmax(0,730px) minmax(225px,265px);gap:clamp(36px,5vw,82px);max-width:1060px;margin:38px auto 0;align-items:start}
+.no-toc,.simple{display:block;max-width:730px;margin:38px auto 0}
+.headline{border-bottom:var(--hair);padding-bottom:15px}
+.headline h1{font-size:clamp(32px,3.25vw,46px);margin:12px 0 15px;letter-spacing:-.025em}
+@media(min-width:621px){.headline .phrase{white-space:nowrap}}
+.headline p{font-size:18px;line-height:1.62}
+.byline{justify-content:start;gap:12px;font:600 13px var(--sans);margin-top:18px}
+.byline time{color:var(--meta);font-size:12px;font-weight:400}
+.initial{font-size:26px;border:var(--fine);width:35px;line-height:33px;text-align:center}
+.mobile-toc{display:none}
+.outline{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;border-top:3px solid;scrollbar-width:thin}
+.outline .section-title{padding:9px 0}
+.outline .section-title h2{font-size:18px}
+.toc{list-style:none;padding:0}
+.toc-link{display:block;padding:8px 0;border-bottom:var(--hair);font:13px/1.55 var(--sans);overflow-wrap:anywhere;color:var(--copy)}
+.toc-link[aria-current]{color:var(--blue);font-weight:700}
+.prose{font:400 18px/1.87 var(--serif);overflow-wrap:anywhere;line-break:strict;margin-top:18px}
+.prose p,.prose ul,.prose ol,.prose figure,.prose pre,.prose>table,.prose blockquote{margin:0 0 1.15em}
+.prose :is(ul,ol){padding-left:1.45em}
+.prose li>p{margin-bottom:.5em}
+.prose li>ul,.prose li>ol{margin-bottom:.65em}
+.prose blockquote{margin-inline:0;border-left:2px solid;padding-left:1em;color:var(--copy)}
+@media(max-width:620px){
+  .prose.drop>p:first-child:first-letter{float:left;font:700 2.68em/1.04 var(--serif);margin:.09em .12em 0 0}
+}
+.prose :is(h1,h2,h3,h4,h5,h6){margin:1.5em 0 .65em;scroll-margin:1em;text-wrap:pretty}
+.prose h1{border-top:2px solid;padding-top:.5em;font-size:1.62em}
+.prose h2{font-size:1.38em}
+.prose h3{font-size:1.14em}
+.prose>:is(h1,h2,h3):first-child{margin-top:0;border:0;padding-top:0}
+.prose a{color:var(--blue);text-decoration:underline;text-underline-offset:.17em}
+.prose img{margin:1em auto;border:var(--hair)}
+/* Width and height describe the pixels inside the existing 1px border. */
+.prose img[data-sized]{box-sizing:content-box;max-width:calc(100% - 2px)}
+/* The original links page includes styles embedded in Markdown. */
+.simple #links .card{width:100%;float:none;padding:12px 0;border-radius:0;box-shadow:none;transform:none;transition:none;border-block:var(--hair)}
+.simple #links .ava{border-radius:0}
+.simple #links .card-header a{color:var(--blue)}
+.simple #links .card-header .info{color:var(--copy);font:13px var(--sans)}
+.prose hr{border:0;border-top:var(--fine);margin:2em 0}
+.prose>table{display:block;width:100%;overflow:auto;border-collapse:collapse;border-top:2px solid;font:15px/1.7 var(--sans)}
+.prose>table :is(td,th){padding:.55em .7em;border-bottom:var(--hair);min-width:6em;text-align:left}
+.prose>table th{border-bottom:var(--fine)}
+.prose .katex{font-size:1.06em;overflow-wrap:normal;line-break:auto}
+.prose .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:.25em}
+.prose .katex-display>.katex{width:max-content;min-width:100%}
+.prose td .katex{white-space:nowrap}
+.prose pre,.prose code{font: .87em/1.65 Consolas,"SFMono-Regular",monospace}
+.prose code{background:var(--wash);padding:1px 4px}
+.prose .highlight,.prose>pre{overflow:auto;max-width:100%;padding:14px;border-block:var(--hair);background:var(--wash);tab-size:4}
+.highlight table{border-collapse:collapse}
+.highlight pre,.prose pre code{margin:0;font-size:14px}
+.highlight .gutter{color:var(--meta);text-align:right;border-right:var(--hair);padding-right:12px;user-select:none}
+.highlight .code{padding-left:14px}
+.highlight :is(.keyword,.name,.built_in,.attr){color:var(--blue);font-weight:bold}
+.highlight .comment{color:var(--meta);font-style:italic}
+.code-tools{display:flex;justify-content:space-between;align-items:center;border-top:var(--fine);font:600 12px var(--sans);padding:8px 0}
+.code-tools button{font-weight:500;color:var(--blue)}
+.endnote{border-top:var(--fine);padding:14px 0}
+.more{border-top:3px solid;margin-top:26px;padding-top:13px}
+
+@media(max-width:1000px){
+  .splash,.columns{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr)}
+  .feature{grid-template-columns:1fr 1fr}
+  .splash p{font-size:15px;line-height:1.65}
+  .row{gap:14px}
+  .topic-links{column-gap:14px}
+  .lead h1{font-size:32px}
+  .utility{gap:12px}
+  .headline h1{font-size:32px}
+}
+@media(max-width:860px){
+  .shell{width:92%}
+  .motto{padding-inline:10px}
+  .utility .github{display:none}
+  .splash,.columns,.reading{display:block}
+  .feature{grid-template-columns:1fr 1.15fr}
+  .secondary,.columns>aside{border-left:0;padding:21px 0 0;margin-top:23px;border-top:var(--fine)}
+  .secondary{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .secondary article+article{padding:0 0 0 16px;border-top:0;border-left:var(--hair)}
+  .columns>aside{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:2px solid}
+  aside section+section{margin-top:0}
+  .subjects .section-title,.years .section-title,.archive .subjects .section-title{border-top:0;padding:0 0 12px}
+  .section-title h2{font-size:20px}
+  .reading{max-width:700px;margin-top:26px}
+  .outline{display:none}
+  .mobile-toc{display:block;font-size:14px;margin-top:12px;border-bottom:var(--hair);padding-bottom:12px}
+  summary{cursor:pointer;font-weight:600}
+  .tools{gap:18px}
+  .sections{flex:1;gap:10px;justify-content:space-between}
+  .sections a:nth-child(n+8){display:none}
+  .sections a[aria-current]{display:flex}
+}
+@media(max-width:729px){
+  .mast{display:flex;justify-content:center}
+  .motto,.back,.utility .solid{display:none}
+  .utility{position:absolute;right:-4px}
+  .cv-link{display:grid;place-items:center;min-height:40px;padding:0 4px;border:0;font-size:13px;text-decoration:underline;text-underline-offset:5px}
+  .cv-link:hover,.cv-link[aria-current]{background:none;color:var(--blue);text-decoration:underline}
+}
+@media(max-width:620px){
+  :root{--gutter:14px}
+  .shell{width:calc(100% - 34px)}
+  .mast{padding:19px 0 11px;display:flex;justify-content:center}
+  .compact .mast{padding:14px 0 8px}
+  .dateline a span,.find span{display:none}
+  .wordmark{font-size:min(13vw,62px)}
+  .compact .wordmark{font-size:38px}
+  .dateline{font-size:10.5px;padding:6px 0;display:flex;justify-content:space-between}
+  .dateline>span{letter-spacing:0}
+  .navigation{gap:12px}
+  .navigation a{font-size:13px;min-height:41px}
+  .sections a:nth-child(n+6){display:none}
+  .sections a:nth-child(n+6)[aria-current]{display:flex}
+  .sections:has(a:nth-child(n+6)[aria-current]) a:nth-child(5){display:none}
+  .tools{gap:14px;position:relative;padding-left:12px}
+  .tools:before{content:'';position:absolute;left:0;border-left:var(--hair);height:16px}
+  .find svg{width:16px}
+  .splash{padding:17px 0 20px}
+  .feature{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .lead{display:contents}
+  .feature .meta{margin-top:0;order:2;font-size:11px}
+  .lead h1{font-size:clamp(27px,7.6vw,34px);line-height:1.28;margin:-4px 0 -3px;letter-spacing:-.02em}
+  .feature figure img{max-height:216px;object-fit:contain;width:100%}
+  figcaption{margin-top:6px;font-size:11px}
+  figcaption small{font-size:10px}
+  .feature figcaption{border-bottom:var(--hair);padding-bottom:7px}
+  .kicker{font-size:11px;letter-spacing:.04em}
+  .secondary{margin-top:16px;padding-top:16px;gap:12px}
+  .secondary article+article{padding-left:12px}
+  .kicker span:before,.kicker a+a:before{margin-inline:7px}
+  .secondary h2{font-size:19px;line-height:1.35;margin:6px 0}
+  .secondary p{font-size:14px;line-height:1.6;text-align:left}
+  .secondary .kicker time{display:none}
+  .below{padding-top:16px}
+  .inside{padding-top:20px}
+  .section-title{padding-bottom:9px}
+  .row{gap:12px;padding:12px 0;grid-template-columns:auto 1fr}
+  .row .title{font-size:16px}
+  .row time{font-size:11px}
+  .row .category,.below .row time span{display:none}
+  .columns>aside{display:block;padding-top:14px}
+  aside section+section{margin-top:24px}
+  .subjects .section-title,.years .section-title,.archive .subjects .section-title{padding-bottom:10px}
+  .plot{height:106px}
+  .archive h1,.simple>h1{font-size:28px}
+  .reading,.simple{margin-top:20px}
+  .headline h1{font-size:28px;margin:8px 0 12px}
+  .headline p{font-size:16px}
+  .prose{font-size:17px;line-height:1.8}
+  .prose h1{font-size:1.4em}
+  .prose h2{font-size:1.23em}
+  .highlight pre{font-size:13px}
+  .byline{gap:9px}
+  .byline time{font-size:11px}
+  .colophon{margin-top:24px}
+}
+@media(max-width:424px){
+  .sections:has(a:nth-child(n+8)[aria-current]) a:nth-child(4){display:none}
+}
+@media(max-width:360px){
+  .front .wordmark{font-size:12vw}
+  .sections a:nth-child(5){display:none}
+  .sections:has(a:nth-child(n+5)[aria-current]) a:nth-child(4){display:none}
+  .sections:has(a:nth-child(n+8)[aria-current]) a:nth-child(3){display:none}
+  .dateline>span{display:none}
+  .secondary h2{font-size:17px}
+  .lead h1{font-size:25px}
+}
+</style>
+<script type="module">const search = document.querySelector('#search')
+if (search) {
+  search.closest('.filter').hidden = false
+  const rows = [...document.querySelectorAll('.archive .row')]
+  const empty = document.querySelector('#empty')
+  function filter() {
+    const q = search.value.toLowerCase().trim().split(/\s+/)
+    let count = 0
+    for (const row of rows) {
+      const terms = row.dataset.terms.toLowerCase()
+      row.hidden = !q.every(word=>terms.includes(word))
+      if (!row.hidden) count++
+    }
+    document.querySelector('#count').textContent = count + ' 篇'
+    empty.hidden = count > 0
+  }
+  search.addEventListener('input', filter)
+  empty.querySelector('button').addEventListener('click', () => {
+    search.value = ''
+    filter()
+    search.focus()
+  })
+  window.addEventListener('pageshow', filter)
+  if (location.hash === '#search') search.focus({preventScroll:true})
+}
+const current = document.querySelector('.sections [aria-current]')
+if (current) current.parentElement.scrollLeft = Math.max(0, current.offsetLeft - current.parentElement.offsetWidth / 2)
+
+const mobile = document.querySelector('.mobile-toc')
+if (mobile) {
+  mobile.addEventListener('click', event => {
+    if (event.target.closest('a')) mobile.open = false
+  })
+  const links = [...document.querySelectorAll('.outline .toc-link')]
+  const entries = links.map(link => ({link, node:document.getElementById(decodeURIComponent(link.hash.slice(1)))})).filter(e=>e.node)
+  let active
+  function highlight() {
+    if (mobile.offsetWidth) return
+    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 95)
+    if (active === item) return
+    active?.link.removeAttribute('aria-current')
+    active = item
+    if (!active) return
+    active.link.setAttribute('aria-current','location')
+    const panel = active.link.closest('.outline')
+    const top = active.link.offsetTop
+    if (top < panel.scrollTop || top + active.link.offsetHeight > panel.scrollTop + panel.clientHeight) {
+      panel.scrollTop = Math.max(0,top - panel.clientHeight/2)
+    }
+  }
+  window.addEventListener('scroll',highlight,{passive:true})
+  highlight()
+}
+for (const fig of document.querySelectorAll('figure.highlight')) {
+  const pre = fig.querySelector('.code pre')
+  if (!pre || !navigator.clipboard) continue
+  const bar = document.createElement('div')
+  const copy = document.createElement('button')
+  bar.className = 'code-tools'
+  bar.textContent = (fig.classList[1] || 'code').toUpperCase()
+  copy.textContent = '复制代码'
+  copy.addEventListener('click',async()=>{
+    try {
+      await navigator.clipboard.writeText(pre.innerText)
+      copy.textContent = '已复制'
+    } catch {
+      copy.textContent = '请选中代码手动复制'
+    }
+    setTimeout(()=>{copy.textContent='复制代码'},2200)
+  })
+  bar.append(copy)
+  fig.before(bar)
+}
+</script>
+  <script type="speculationrules">
+  {"prefetch":[{"where":{"selector_matches":":is(.splash, .navigation, .index-list, .pager) a[href^='/'][href$='/']:not([href^='//'])"},"eagerness":"moderate"}]}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="Atom" href="/atom.xml">
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="shell compact">
+    <div class="mast">
+      
+        <a class="back" href="/">← 返回头版</a>
+      
+      <a class="wordmark" href="/">KatzenyaSax</a>
+      <div class="utility">
+        <a class="cv-link" href="/cv/" >简历</a>
+        <a class="github" target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">GitHub ↗</a>
+        <a href="/atom.xml" class="solid">订阅 RSS</a>
+      </div>
+    </div>
+    
+    <nav class="navigation" aria-label="主导航">
+      <div class="sections">
+        <a href="/" >头版</a>
+        
+          <a href="/tags/Agent/" >Agent</a>
+        
+          <a href="/tags/LLM/" >LLM</a>
+        
+          <a href="/tags/%E5%90%8E%E7%AB%AF/" >后端</a>
+        
+          <a href="/tags/Java/" >Java</a>
+        
+          <a href="/tags/%E4%B8%AD%E9%97%B4%E4%BB%B6/" >中间件</a>
+        
+          <a href="/tags/%E7%94%9F%E6%B4%BB/" >生活</a>
+        
+          <a href="/tags/HelloAgent/" >HelloAgent</a>
+        
+      </div>
+      <div class="tools">
+        <a href="/archives/" >归档</a>
+        <a class="find" href="/archives/#search" aria-label="搜索文章">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg><span>搜索</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+  <main class="shell" id="main">
+<article class="reading ">
+  <div class="text">
+    <header class="headline">
+      <div class="kicker">
+        <a href="/tags/Java/">Java</a>
+      </div>
+      <h1>Java 集合</h1>
+      
+      <div class="byline"><span class="initial" aria-hidden="true">K</span>
+        <a target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">KatzenyaSax</a>
+        <time datetime="2026-12-20">2026 年 12 月 20 日</time>
+      </div>
+    </header>
+    
+      <details class="mobile-toc"><summary>文章目录</summary><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E7%A1%80"><span class="toc-text">基础</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%BB%E9%87%8D"><span class="toc-text">去重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#new-HashMap-%E7%9A%84%E7%A9%BA%E9%97%B4%E5%88%86%E9%85%8D"><span class="toc-text">new HashMap 的空间分配</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%A9%E5%AE%B9"><span class="toc-text">扩容</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%93%BE%E8%A1%A8-%E7%BA%A2%E9%BB%91%E6%A0%91"><span class="toc-text">链表 -&gt; 红黑树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BA%BF%E7%A8%8B%E4%B8%8D%E5%AE%89%E5%85%A8"><span class="toc-text">线程不安全</span></a></li></ol></details>
+    
+    <div class="prose "><h1 id="Java-集合"><a href="#Java-集合" class="headerlink" title="Java 集合"></a>Java 集合</h1><h2 id="HashMap"><a href="#HashMap" class="headerlink" title="HashMap"></a>HashMap</h2><h3 id="基础"><a href="#基础" class="headerlink" title="基础"></a>基础</h3><blockquote>
+<p>存储方式</p>
+</blockquote>
+<p>HashMap 是用 HashTable 这种形式存储的，即哈希桶+桶内链表。</p>
+<blockquote>
+<p>hashcode、hash 与下标。</p>
+</blockquote>
+<p>key 是怎么计算在哈希桶内的下标的？key 的对象必须实现 hashcode()，由 hashcode 计算扰动值 hash，然后取后 n 位，得到的处在 <code>[0, n-1]</code> 的数字就是该 key 在哈希桶内的下标。</p>
+<p>公式可以总结为：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">h = key.hashCode()</span><br><span class="line"></span><br><span class="line">hash = h ^ (h &gt;&gt;&gt; 16)</span><br><span class="line"></span><br><span class="line">index = hash ^ (capacity-1)</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>hash 计算</p>
+</blockquote>
+<p>为什么扰动值要设计成 h ^ (h&gt;&gt;&gt;16)？这是为了保证 h 的高 16 位也可以参与到计算，如果直接用 hashcode &amp; (capacity-1)，相当于<strong>高位直接被抛弃了</strong>。</p>
+<p>不同 key 的 hashcode() 我们人为要求绝对不同，但是用 hashcode() 计算出的扰动值、以及再计算得到的下标却很有可能一样，这个时候就会出现哈希冲突。</p>
+<p>哈希冲突出现，如果确认是 key 值不相等的 kv 对，就链接到哈希桶下标处的链表后。</p>
+<h3 id="去重"><a href="#去重" class="headerlink" title="去重"></a>去重</h3><p>HashMap 的一大特色就是 key 不能重复，put() 和 get() 会自动地去重，怎么实现这一点的？</p>
+<p>大致按照这样的流程：<code>计算哈希值找到桶下标 -&gt; 依次查看桶内链表的 key -&gt; 验证 hashcode() -&gt; == 验证是否为同一个引用 -&gt; 验证 equals() -&gt; 是否命中</code></p>
+<p>依照的是值先行而非引用先行，值相等是唯一的命中判据，而 equals() 是一个较慢的操作，在此之前先判断是否为同一个引用，可以直接得知值是否相同，也可以省掉一个较慢的 equals() 。</p>
+<blockquote>
+<p>尽量保证 key 的值不变。</p>
+</blockquote>
+<p>如果 key 的数组能够发生变动，会出现很多错误，具体地可以自行推演，记住严格按照上述 hashcode() -&gt; &#x3D;&#x3D; -&gt; equals() 流程就行。</p>
+<h3 id="new-HashMap-的空间分配"><a href="#new-HashMap-的空间分配" class="headerlink" title="new HashMap 的空间分配"></a>new HashMap 的空间分配</h3><blockquote>
+<p>空参构造</p>
+</blockquote>
+<p>空参构造 new HashMap() 时，先不会分配空间，而是等第一次 put 时才分配 16 个，负载因子为 0.75，每次扩容为原容量的一倍。</p>
+<blockquote>
+<p>带容量构造</p>
+</blockquote>
+<p>new HashMap(200) 个时，会直接分配大于 200 的最小2的幂，也就是 256 个。</p>
+<blockquote>
+<p>拷贝构造</p>
+</blockquote>
+<p>用 new HashMap(map0) 去 new 一个 map，那么该 map 分配的空间要看 map0 的元素数量。</p>
+<p>假如 map0 的 size 为 200，计算过程为：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">int(200 / 0.75 + 1) = 267</span><br><span class="line"></span><br><span class="line">大于 267 的最小 2 的幂为 512</span><br><span class="line"></span><br><span class="line">于是为 map1 分配 512 大小。</span><br></pre></td></tr></table></figure>
+
+<p>但是，我们没有考虑 map0 的大小，假如 map0 虽然只有 200 个元素，但它的尺寸确实 2048（即扩容后，map 被 remove 到只剩 200 个元素），那我们分给 map1 的空间要不要保持一致？</p>
+<p>不要！我们只看元素个数，不看被拷贝 map 的实际尺寸大小。</p>
+<h3 id="扩容"><a href="#扩容" class="headerlink" title="扩容"></a>扩容</h3><p>假如当前 map 内已有 12 个元素，刚好到达阈值，那么什么情况下会触发扩容？在此基础上，put 一个元素失败，会不会扩容？不会，只有当 put 成功插入第 13 个元素时，此时：13&gt;16*0.75&#x3D;12，于是触发扩容。</p>
+<p>因为 put 的逻辑是，成功插入后，++count，然后判断 count 是否大于阈值，然后再扩容。</p>
+<h4 id="扩容后的元素重建"><a href="#扩容后的元素重建" class="headerlink" title="扩容后的元素重建"></a>扩容后的元素重建</h4><p>前面提到，元素的下标是用 key 计算得到的扰动值 hash 与 capacity-1 作与运算，相当于取二进制的后 n 位。假如扩容前容量为初始值 16，扩容后就是 32，那我们重新计算一下 key 的下标，就是 hash &amp; 31，即取 hash 的后 5 位。而在此之前，该 key 的下标为 hash &amp; 15，也即取后 4 位。</p>
+<p>看出什么端倪了吗？扩容后 key 的下标，本质上只取决于从低到高第 5 位，只可能是 0 或者 1，反应到下标就只可能是：1.下标不变；2.下标加上了16，也就是旧容量。</p>
+<p>所以 HashMap 用这种规律加速已有元素的分配，不需要：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> ((e.hash &amp; oldCap) == <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="comment">// 分到第一条链表</span></span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="comment">// 分到第二条链表</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="链表-红黑树"><a href="#链表-红黑树" class="headerlink" title="链表 -&gt; 红黑树"></a>链表 -&gt; 红黑树</h3><blockquote>
+<p>什么时候转红黑树？</p>
+</blockquote>
+<p>一句话：map.capacity()&gt;32 &amp;&amp; list.length()&gt;8 </p>
+<p>也就是说，只有当 map 的元素超过 32 时（而 HashMap 的容量只会是 16、32、64 等，所以超过 32 也意味着达到 64），且该链表插入新元素后长度超过了8的哪一刻，该链表才会转成红黑树。</p>
+<p>任一条件不满足，map 会倾向于扩容而非转红黑树。</p>
+<p>当扩容到 64 后，还有链表长度超过 8，那就转成红黑树。</p>
+<p>如果触发扩容后，链表的长度没变，下一次又插入到这个链表上，也要扩容吗？对的，要扩容。</p>
+<blockquote>
+<p>为什么要限制 64 的空间？</p>
+</blockquote>
+<p>如果桶太小，哈希冲突产生的概率更大，此时主要原因反而是容量太小不够分而非冲突本身，所以我们选择扩容，扩容到 64 后还出现长链表，此时容量小已经不再是主要原因了。</p>
+<blockquote>
+<p>退化是什么？</p>
+</blockquote>
+<p>就是由于扩容后，红黑树的节点小于阈值后就把红黑树转成链表。</p>
+<p>具体阈值，当红黑树的节点数小于等于 6 时，就会触发退化。</p>
+<p>为什么设置成 6？而不是设置成 8 和进化一致？中间保留了一个缓冲，是为了<strong>保证不频繁触发进化退化</strong>。</p>
+<blockquote>
+<p>HashMap 红黑树有序</p>
+</blockquote>
+<p>HashMap 里的红黑树，有一个特点就是同一棵红黑树的节点，其 hash 取余的结果（也就是下标）是一样的，但 hash 本身是不一样的，因此 HashMap 里的红黑树按照 hash 排序。</p>
+<h3 id="线程不安全"><a href="#线程不安全" class="headerlink" title="线程不安全"></a>线程不安全</h3><p>HashMap 线程不安全主要有四个原因：并发 put 导致元素被覆盖、++size 丢失、put 的同时 get 导致读到 null、并发扩容导致死循环。</p>
+<blockquote>
+<p>并发 put</p>
+</blockquote>
+<p>put 的时候，是先读现在这个链表的状态，然后头插（JDK1.7）、尾插（JDK1.8及以后），但问题是不管怎么插，先拿到要插的哪个节点，然后再插，这个时候就有问题了：如果两个线程同时插，而且同时拿到了要插的节点 node，然后一前一后实际 <code>node.next=me</code>，先插的那个节点就丢失了。</p>
+<blockquote>
+<p>++size</p>
+</blockquote>
+<p>这还没完，put 插完节点后的 <code>++size</code>，其并非原子操作，而是<strong>读 size、算 size+1、写 size</strong>三个操作，如果两个线程同时 ++size，在读 size 阶段读到一样的数字 n，两个线程再加 1 得到的都是 n+1，然后一前一后写入 size&#x3D;n+1。但是两个线程自增，结果应该是 n+2 才对啊！</p>
+<p>当然，也不一定会丢失，只要一方在写入 size 前另一方还未读取 size，最终的结果能够一致，但这太吃运气了，不靠谱。</p>
+<blockquote>
+<p>本质。</p>
+</blockquote>
+<p>剩余的两个问题也很容易推导出来，究其原因，HashMap 的操作需要原子化，才能在多线程下保持数据安全，这跟关系型数据库里的事务是一样的，数据库里有诸多手段保证并发安全，而 HashMap 并非那样大型的系统需要上各种手段，真碰到这种情况换成 ConcurrentHashMap 足矣。</p>
+</div>
+    <div class="endnote"><a href="/archives/">文章归档</a><a href="#main">回到文首 ↑</a></div>
+    
+      <section class="more"><div class="section-title"><h2>相关阅读</h2></div><div class="index-list">
+
+  <div class="row" data-terms="Java 基础 Java 基础 2026-06-12 Java">
+    <time datetime="2026-06-12"><span>2026.</span>06.12</time>
+    <a class="title" href="/2026/06/12/cmxvwq4070001d8yq2i25f4fj/">Java 基础</a>
+    <a class="category" href="/tags/Java/">Java</a>
+  </div>
+
+  <div class="row" data-terms="Java 反射 Java 反射 2026-06-07 Java">
+    <time datetime="2026-06-07"><span>2026.</span>06.07</time>
+    <a class="title" href="/2026/06/07/20260607/">Java 反射</a>
+    <a class="category" href="/tags/Java/">Java</a>
+  </div>
+
+</div>
+</section>
+    
+  </div>
+  
+    <aside class="outline">
+      <div class="section-title"><h2>文章目录</h2><a href="#main" aria-label="回到文首">↑</a></div>
+      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E7%A1%80"><span class="toc-text">基础</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%BB%E9%87%8D"><span class="toc-text">去重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#new-HashMap-%E7%9A%84%E7%A9%BA%E9%97%B4%E5%88%86%E9%85%8D"><span class="toc-text">new HashMap 的空间分配</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%89%A9%E5%AE%B9"><span class="toc-text">扩容</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%93%BE%E8%A1%A8-%E7%BA%A2%E9%BB%91%E6%A0%91"><span class="toc-text">链表 -&gt; 红黑树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BA%BF%E7%A8%8B%E4%B8%8D%E5%AE%89%E5%85%A8"><span class="toc-text">线程不安全</span></a></li></ol></nav>
+    </aside>
+  
+</article>
+</main>
+  <footer class="shell colophon">
+    <a href="/" class="wordmark">KatzenyaSax</a>
+    <div>© 2026　·　由 <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> 驱动　·　<a target="_blank" rel="noopener" href="https://github.com/KatzenyaSax">GitHub</a>　·　<a href="/atom.xml">RSS</a></div>
+  </footer>
+</body>
+</html>
