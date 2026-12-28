@@ -138,6 +138,10 @@ aside section+section{margin-top:27px}
 .outline .section-title h2{font-size:18px}
 .toc{list-style:none;padding:0}
 .toc-link{display:block;padding:8px 0;border-bottom:var(--hair);font:13px/1.55 var(--sans);overflow-wrap:anywhere;color:var(--copy)}
+.outline .toc>li{border-bottom:var(--hair)}
+.outline .toc-link{border:0;color:var(--ink);font-weight:600}
+.toc-child{list-style:none;margin:0 0 8px 4px;padding-left:13px;border-left:var(--hair)}
+.toc-child .toc-link{padding:4px 0;color:var(--copy);font-weight:400}
 .toc-link[aria-current]{color:var(--blue);font-weight:700}
 .prose{font:400 18px/1.87 var(--serif);overflow-wrap:anywhere;line-break:strict;margin-top:18px}
 .prose p,.prose ul,.prose ol,.prose figure,.prose pre,.prose>table,.prose blockquote{margin:0 0 1.15em}
@@ -331,7 +335,8 @@ if (mobile) {
   let active
   function highlight() {
     if (mobile.offsetWidth) return
-    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 95)
+    // Allow for the 1em scroll margin without selecting a closely following subheading.
+    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 48)
     if (active === item) return
     active?.link.removeAttribute('aria-current')
     active = item
@@ -493,7 +498,7 @@ for (const fig of document.querySelectorAll('figure.highlight')) {
   
     <aside class="outline">
       <div class="section-title"><h2>文章目录</h2><a href="#main" aria-label="回到文首">↑</a></div>
-      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#docker%E7%9A%84%E5%AE%89%E8%A3%85"><span class="toc-text">docker的安装</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#docker%E7%9A%84%E8%BF%90%E8%A1%8C%E5%8F%8A%E9%85%8D%E7%BD%AE"><span class="toc-text">docker的运行及配置</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E4%BE%8B%EF%BC%9Adocker%E5%AE%89%E8%A3%85mysql"><span class="toc-text">使用例：docker安装mysql</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E4%BE%8B%EF%BC%9Adocker%E5%AE%89%E8%A3%85redis"><span class="toc-text">使用例：docker安装redis</span></a></li></ol></nav>
+      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#docker%E7%9A%84%E5%AE%89%E8%A3%85"><span class="toc-text">docker的安装</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#docker%E7%9A%84%E8%BF%90%E8%A1%8C%E5%8F%8A%E9%85%8D%E7%BD%AE"><span class="toc-text">docker的运行及配置</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%90%E8%A1%8Cdocker"><span class="toc-text">运行docker</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8Bdocker%E7%8E%B0%E6%9C%89%E7%9A%84%E9%95%9C%E5%83%8F"><span class="toc-text">查看docker现有的镜像</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BE%E7%BD%AEdocker%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF%E5%8A%A8"><span class="toc-text">设置docker开机自启动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%B9%E5%99%A8%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF%E5%8A%A8"><span class="toc-text">容器开机自启动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="toc-text">配置下载地址</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E4%BE%8B%EF%BC%9Adocker%E5%AE%89%E8%A3%85mysql"><span class="toc-text">使用例：docker安装mysql</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85"><span class="toc-text">安装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%9B%E5%BB%BAmysql%E5%AE%9E%E4%BE%8B%E5%B9%B6%E8%BF%90%E8%A1%8C"><span class="toc-text">创建mysql实例并运行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE"><span class="toc-text">配置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%8C%E6%88%90%E5%AE%89%E8%A3%85"><span class="toc-text">完成安装</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E4%BE%8B%EF%BC%9Adocker%E5%AE%89%E8%A3%85redis"><span class="toc-text">使用例：docker安装redis</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-1"><span class="toc-text">安装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E5%AE%9E%E4%BE%8B%E5%B9%B6%E8%BF%90%E8%A1%8C"><span class="toc-text">创建实例并运行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%8C%E6%88%90%E5%AE%89%E8%A3%85-1"><span class="toc-text">完成安装</span></a></li></ol></li></ol></nav>
     </aside>
   
 </article>

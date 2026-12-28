@@ -138,6 +138,10 @@ aside section+section{margin-top:27px}
 .outline .section-title h2{font-size:18px}
 .toc{list-style:none;padding:0}
 .toc-link{display:block;padding:8px 0;border-bottom:var(--hair);font:13px/1.55 var(--sans);overflow-wrap:anywhere;color:var(--copy)}
+.outline .toc>li{border-bottom:var(--hair)}
+.outline .toc-link{border:0;color:var(--ink);font-weight:600}
+.toc-child{list-style:none;margin:0 0 8px 4px;padding-left:13px;border-left:var(--hair)}
+.toc-child .toc-link{padding:4px 0;color:var(--copy);font-weight:400}
 .toc-link[aria-current]{color:var(--blue);font-weight:700}
 .prose{font:400 18px/1.87 var(--serif);overflow-wrap:anywhere;line-break:strict;margin-top:18px}
 .prose p,.prose ul,.prose ol,.prose figure,.prose pre,.prose>table,.prose blockquote{margin:0 0 1.15em}
@@ -331,7 +335,8 @@ if (mobile) {
   let active
   function highlight() {
     if (mobile.offsetWidth) return
-    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 95)
+    // Allow for the 1em scroll margin without selecting a closely following subheading.
+    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 48)
     if (active === item) return
     active?.link.removeAttribute('aria-current')
     active = item
@@ -624,7 +629,7 @@ for (const fig of document.querySelectorAll('figure.highlight')) {
   
     <aside class="outline">
       <div class="section-title"><h2>文章目录</h2><a href="#main" aria-label="回到文首">↑</a></div>
-      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#MultiAgent-PromptChain"><span class="toc-text">MultiAgent &amp; PromptChain</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA-MultiAgent-%E7%B3%BB%E7%BB%9F%E9%9C%80%E8%A6%81%E8%80%83%E8%99%91%E5%93%AA%E4%BA%9B%E9%97%AE%E9%A2%98%EF%BC%9F"><span class="toc-text">一个 MultiAgent 系统需要考虑哪些问题？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MultiAgent-%E7%9A%84%E7%BC%96%E6%8E%92%E6%96%B9%E5%BC%8F"><span class="toc-text">MultiAgent 的编排方式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-%E8%A7%92%E8%89%B2%E5%A7%94%E6%B4%BE%EF%BC%9A%E5%8A%A8%E6%80%81-VS-%E9%9D%99%E6%80%81"><span class="toc-text">Agent 角色委派：动态 VS 静态</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90%E5%AD%90%E4%BB%BB%E5%8A%A1%E2%AD%90"><span class="toc-text">⭐子任务⭐</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-%E9%80%9A%E4%BF%A1"><span class="toc-text">Agent 通信</span></a></li></ol></nav>
+      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#MultiAgent-PromptChain"><span class="toc-text">MultiAgent &amp; PromptChain</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA-MultiAgent-%E7%B3%BB%E7%BB%9F%E9%9C%80%E8%A6%81%E8%80%83%E8%99%91%E5%93%AA%E4%BA%9B%E9%97%AE%E9%A2%98%EF%BC%9F"><span class="toc-text">一个 MultiAgent 系统需要考虑哪些问题？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MultiAgent-%E7%9A%84%E7%BC%96%E6%8E%92%E6%96%B9%E5%BC%8F"><span class="toc-text">MultiAgent 的编排方式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-%E8%A7%92%E8%89%B2%E5%A7%94%E6%B4%BE%EF%BC%9A%E5%8A%A8%E6%80%81-VS-%E9%9D%99%E6%80%81"><span class="toc-text">Agent 角色委派：动态 VS 静态</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%AD%90%E5%AD%90%E4%BB%BB%E5%8A%A1%E2%AD%90"><span class="toc-text">⭐子任务⭐</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%9D%E8%AF%81%E5%AD%90%E4%BB%BB%E5%8A%A1%E9%A1%BA%E5%88%A9%E5%AE%8C%E6%88%90"><span class="toc-text">保证子任务顺利完成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A4%E6%96%AD%E5%AD%90%E4%BB%BB%E5%8A%A1%E8%83%BD%E5%90%A6%E5%B9%B6%E8%A1%8C"><span class="toc-text">判断子任务能否并行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%98%B2%E6%AD%A2%E5%AD%90%E4%BB%BB%E5%8A%A1%E4%BB%BB%E5%8A%A1%E9%87%8D%E5%A4%8D"><span class="toc-text">防止子任务任务重复</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%98%B2%E6%AD%A2%E5%AD%90%E4%BB%BB%E5%8A%A1%E8%BE%93%E5%87%BA%E7%BC%BA%E5%A4%B1"><span class="toc-text">防止子任务输出缺失</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent-%E9%80%9A%E4%BF%A1"><span class="toc-text">Agent 通信</span></a></li></ol></nav>
     </aside>
   
 </article>

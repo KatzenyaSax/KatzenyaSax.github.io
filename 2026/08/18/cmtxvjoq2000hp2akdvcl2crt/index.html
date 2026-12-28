@@ -138,6 +138,10 @@ aside section+section{margin-top:27px}
 .outline .section-title h2{font-size:18px}
 .toc{list-style:none;padding:0}
 .toc-link{display:block;padding:8px 0;border-bottom:var(--hair);font:13px/1.55 var(--sans);overflow-wrap:anywhere;color:var(--copy)}
+.outline .toc>li{border-bottom:var(--hair)}
+.outline .toc-link{border:0;color:var(--ink);font-weight:600}
+.toc-child{list-style:none;margin:0 0 8px 4px;padding-left:13px;border-left:var(--hair)}
+.toc-child .toc-link{padding:4px 0;color:var(--copy);font-weight:400}
 .toc-link[aria-current]{color:var(--blue);font-weight:700}
 .prose{font:400 18px/1.87 var(--serif);overflow-wrap:anywhere;line-break:strict;margin-top:18px}
 .prose p,.prose ul,.prose ol,.prose figure,.prose pre,.prose>table,.prose blockquote{margin:0 0 1.15em}
@@ -331,7 +335,8 @@ if (mobile) {
   let active
   function highlight() {
     if (mobile.offsetWidth) return
-    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 95)
+    // Allow for the 1em scroll margin without selecting a closely following subheading.
+    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 48)
     if (active === item) return
     active?.link.removeAttribute('aria-current')
     active = item
@@ -510,7 +515,7 @@ for (const fig of document.querySelectorAll('figure.highlight')) {
   
     <aside class="outline">
       <div class="section-title"><h2>文章目录</h2><a href="#main" aria-label="回到文首">↑</a></div>
-      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-1"><span class="toc-text">Skill</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-%E5%8A%A0%E8%BD%BD"><span class="toc-text">Skill 加载</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-%E8%B7%AF%E7%94%B1"><span class="toc-text">Skill 路由</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-text">Skill 注意事项</span></a></li></ol></nav>
+      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-1"><span class="toc-text">Skill</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%AC%E8%B4%A8"><span class="toc-text">本质</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%83%E6%95%B0%E6%8D%AE"><span class="toc-text">元数据</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%A3%E6%96%87"><span class="toc-text">正文</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-%E5%8A%A0%E8%BD%BD"><span class="toc-text">Skill 加载</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-%E8%B7%AF%E7%94%B1"><span class="toc-text">Skill 路由</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Skill-%E8%B7%AF%E7%94%B1%E6%98%AF%E4%BB%80%E4%B9%88"><span class="toc-text">Skill 路由是什么</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Skill-%E5%A4%AA%E5%A4%9A%E6%80%8E%E4%B9%88%E6%8F%90%E9%AB%98%E5%8F%AC%E5%9B%9E%E7%8E%87"><span class="toc-text">Skill 太多怎么提高召回率</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%9A%E5%B1%82%E5%8F%AC%E5%9B%9E"><span class="toc-text">多层召回</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Skill-Bundle-Skill-Pack"><span class="toc-text">Skill Bundle &#x2F; Skill Pack</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Skill-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-text">Skill 注意事项</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Skill-%E2%89%A0-Readme"><span class="toc-text">Skill ≠ Readme</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA-Skill-%E8%A7%A3%E5%86%B3%E4%B8%80%E4%B8%AA%E9%97%AE%E9%A2%98"><span class="toc-text">一个 Skill 解决一个问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Skill-%E9%87%8C%E9%9D%A2%E5%8F%AF%E9%80%89%E5%88%86%E6%94%AF%E5%A4%AA%E5%A4%9A"><span class="toc-text">Skill 里面可选分支太多</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%93%E6%9C%89%E5%90%8D%E8%AF%8D%E4%BF%9D%E6%8C%81%E4%B8%8A%E4%B8%8B%E4%B8%80%E8%87%B4"><span class="toc-text">专有名词保持上下一致</span></a></li></ol></li></ol></nav>
     </aside>
   
 </article>

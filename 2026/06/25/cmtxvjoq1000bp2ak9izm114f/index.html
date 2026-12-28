@@ -138,6 +138,10 @@ aside section+section{margin-top:27px}
 .outline .section-title h2{font-size:18px}
 .toc{list-style:none;padding:0}
 .toc-link{display:block;padding:8px 0;border-bottom:var(--hair);font:13px/1.55 var(--sans);overflow-wrap:anywhere;color:var(--copy)}
+.outline .toc>li{border-bottom:var(--hair)}
+.outline .toc-link{border:0;color:var(--ink);font-weight:600}
+.toc-child{list-style:none;margin:0 0 8px 4px;padding-left:13px;border-left:var(--hair)}
+.toc-child .toc-link{padding:4px 0;color:var(--copy);font-weight:400}
 .toc-link[aria-current]{color:var(--blue);font-weight:700}
 .prose{font:400 18px/1.87 var(--serif);overflow-wrap:anywhere;line-break:strict;margin-top:18px}
 .prose p,.prose ul,.prose ol,.prose figure,.prose pre,.prose>table,.prose blockquote{margin:0 0 1.15em}
@@ -332,7 +336,8 @@ if (mobile) {
   let active
   function highlight() {
     if (mobile.offsetWidth) return
-    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 95)
+    // Allow for the 1em scroll margin without selecting a closely following subheading.
+    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 48)
     if (active === item) return
     active?.link.removeAttribute('aria-current')
     active = item
@@ -751,7 +756,7 @@ for (const fig of document.querySelectorAll('figure.highlight')) {
   
     <aside class="outline">
       <div class="section-title"><h2>文章目录</h2><a href="#main" aria-label="回到文首">↑</a></div>
-      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#Token-%E5%8F%8A%E5%85%B6%E5%BD%B1%E5%93%8D"><span class="toc-text">Token 及其影响</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0"><span class="toc-text">采样参数</span></a></li></ol></nav>
+      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#Token-%E5%8F%8A%E5%85%B6%E5%BD%B1%E5%93%8D"><span class="toc-text">Token 及其影响</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8E%E5%8E%86%E5%8F%B2-token-%E7%9A%84%E9%A2%84%E6%B5%8B"><span class="toc-text">基于历史 token 的预测</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%86%E8%AF%8D%E5%99%A8-Tokenizer"><span class="toc-text">分词器 Tokenizer</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%89%B9%E6%AE%8A-token"><span class="toc-text">特殊 token</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%9A%E6%A8%A1%E6%80%81-token"><span class="toc-text">多模态 token</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3"><span class="toc-text">上下文窗口</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E9%95%BF%E5%BA%A6%E7%9A%84%E5%BD%B1%E5%93%8D"><span class="toc-text">上下文长度的影响</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#token-%E7%BC%93%E5%AD%98"><span class="toc-text">token 缓存</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%87%E6%A0%B7%E5%8F%82%E6%95%B0"><span class="toc-text">采样参数</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%86%E6%95%B0logits-%E6%A6%82%E7%8E%87-%E7%9C%9F%E5%AE%9E%E8%BE%93%E5%87%BA"><span class="toc-text">分数logits &#x3D;&gt; 概率 &#x3D;&gt; 真实输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Temperature"><span class="toc-text">Temperature</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Top-k-Top-p"><span class="toc-text">Top-k &amp; Top-p</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Penalty"><span class="toc-text">Penalty</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%80%9D%E7%BB%B4%E9%93%BE%E6%A8%A1%E5%BC%8F"><span class="toc-text">思维链模式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Logprobs-%E7%BD%AE%E4%BF%A1%E5%BA%A6%E6%8E%92%E6%9F%A5"><span class="toc-text">Logprobs 置信度排查</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B3%9B%E7%94%A8%E9%87%87%E6%A0%B7%E5%86%B3%E7%AD%96"><span class="toc-text">泛用采样决策</span></a></li></ol></li></ol></nav>
     </aside>
   
 </article>

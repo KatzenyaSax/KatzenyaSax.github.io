@@ -36,7 +36,8 @@ if (mobile) {
   let active
   function highlight() {
     if (mobile.offsetWidth) return
-    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 95)
+    // Allow for the 1em scroll margin without selecting a closely following subheading.
+    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 48)
     if (active === item) return
     active?.link.removeAttribute('aria-current')
     active = item

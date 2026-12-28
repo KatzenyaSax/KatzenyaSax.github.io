@@ -138,6 +138,10 @@ aside section+section{margin-top:27px}
 .outline .section-title h2{font-size:18px}
 .toc{list-style:none;padding:0}
 .toc-link{display:block;padding:8px 0;border-bottom:var(--hair);font:13px/1.55 var(--sans);overflow-wrap:anywhere;color:var(--copy)}
+.outline .toc>li{border-bottom:var(--hair)}
+.outline .toc-link{border:0;color:var(--ink);font-weight:600}
+.toc-child{list-style:none;margin:0 0 8px 4px;padding-left:13px;border-left:var(--hair)}
+.toc-child .toc-link{padding:4px 0;color:var(--copy);font-weight:400}
 .toc-link[aria-current]{color:var(--blue);font-weight:700}
 .prose{font:400 18px/1.87 var(--serif);overflow-wrap:anywhere;line-break:strict;margin-top:18px}
 .prose p,.prose ul,.prose ol,.prose figure,.prose pre,.prose>table,.prose blockquote{margin:0 0 1.15em}
@@ -331,7 +335,8 @@ if (mobile) {
   let active
   function highlight() {
     if (mobile.offsetWidth) return
-    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 95)
+    // Allow for the 1em scroll margin without selecting a closely following subheading.
+    const item = entries.findLast(entry => entry.node.getBoundingClientRect().top < 48)
     if (active === item) return
     active?.link.removeAttribute('aria-current')
     active = item
@@ -498,7 +503,7 @@ for (const fig of document.querySelectorAll('figure.highlight')) {
   
     <aside class="outline">
       <div class="section-title"><h2>文章目录</h2><a href="#main" aria-label="回到文首">↑</a></div>
-      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8D%E5%B0%84"><span class="toc-text">什么是反射</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%81%E5%9C%A8%E7%94%A8%E5%8F%8D%E5%B0%84"><span class="toc-text">谁在用反射</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E5%86%85%E5%AD%98%E7%9A%84%E8%A7%92%E5%BA%A6%E8%AF%B4%E5%8F%8D%E5%B0%84"><span class="toc-text">从内存的角度说反射</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF"><span class="toc-text">场景</span></a></li></ol></nav>
+      <nav aria-label="章节"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8D%E5%B0%84"><span class="toc-text">什么是反射</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%81%E5%9C%A8%E7%94%A8%E5%8F%8D%E5%B0%84"><span class="toc-text">谁在用反射</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E5%86%85%E5%AD%98%E7%9A%84%E8%A7%92%E5%BA%A6%E8%AF%B4%E5%8F%8D%E5%B0%84"><span class="toc-text">从内存的角度说反射</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%8D%E5%B0%84%E7%9A%84%E7%89%A9%E7%90%86%E5%B1%82%E5%9F%BA%E7%A1%80"><span class="toc-text">反射的物理层基础</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%83%E7%A9%BA%E9%97%B4%E5%86%85%E6%96%B9%E6%B3%95%E5%AE%9E%E7%8E%B0%E6%AE%B5%E7%9A%84%E5%AD%98%E5%82%A8"><span class="toc-text">元空间内方法实现段的存储</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%8D%E5%B0%84%E6%80%8E%E4%B9%88%E6%89%A7%E8%A1%8C%E6%96%B9%E6%B3%95%EF%BC%9F"><span class="toc-text">反射怎么执行方法？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%8D%E5%B0%84%E6%80%A7%E8%83%BD%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E5%A5%BD%EF%BC%9F"><span class="toc-text">反射性能为什么不好？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%BA%E6%99%AF"><span class="toc-text">场景</span></a></li></ol></nav>
     </aside>
   
 </article>
